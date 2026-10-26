@@ -1,6 +1,7 @@
 package com.corralon_digital.corralon_digital.services;
 
 import java.util.List;
+import java.util.Set;
 
 import org.springframework.stereotype.Service;
 
@@ -9,52 +10,57 @@ import com.corralon_digital.corralon_digital.repository.RolRepository;
 
 @Service
 public class RolServices {
-    private RolRepository rolRepository;
-    
-    // metodos publicos
-    //CRUD
-    public void guardarRol(Rol rol){//rol que manda el usaurio
-        Rol rolLimpio = new Rol(); // rol vacio que  creamos para recibir los datos limpios
-        rolLimpio.setNombre(validarString(rol.getNombre()));// colocamos el  nombre limpio al rol creado.
-        rolRepository.save(rolLimpio); // lo mandamos al repository ya limpio
+    private static final Set<String> ROLES_VALIDOS = Set.of("comprador", "proveedor", "admin");
+
+    private final RolRepository rolRepository;
+
+    public RolServices(RolRepository rolRepository) {
+        this.rolRepository = rolRepository;
     }
 
-    public void editarRol(Long id, String nombre){// nombre del rol y id que manda el usaurio
-        Rol rol=  rolRepository.findById(id)
-        .orElseThrow(() -> new RuntimeException("Rol no encontrado con el ID: " + id));// creamos un rol y toma el valor que buscamos en la base de datos con el id
-        rol.setNombre(validarString(nombre));// colocamos el nombre del rol que nos mando el  cliente ya limpio al rol existente de la base de datos
-        rolRepository.save(rol);// guardamos las modificaciones ya limpia
+    // Métodos públicos
+    // CRUD
+    public void guardarRol(Rol rol) { // rol que manda el usuario
+        if (rol == null) {
+            throw new IllegalArgumentException("El rol no puede ser nulo");
+        }
+        Rol rolLimpio = new Rol(); // rol vacío para recibir los datos limpios
+        rolLimpio.setNombre(validarString(rol.getNombre()));
+        rolRepository.save(rolLimpio);
     }
 
-    public void eliminarRol(Long id){// el id que nos manda el usuario
-          Rol rol=  rolRepository.findById(id)
-        .orElseThrow(() -> new RuntimeException("Rol no encontrado con el ID: " + id));// creamos un rol y toma el valor que buscamos en la base de datos con el id
+    public void editarRol(Long id, String nombre) {
+        Rol rol = rolRepository.findById(id)
+                .orElseThrow(() -> new RuntimeException("Rol no encontrado con el ID: " + id));
+        rol.setNombre(validarString(nombre));
+        rolRepository.save(rol);
+    }
+
+    public void eliminarRol(Long id) {
+        Rol rol = rolRepository.findById(id)
+                .orElseThrow(() -> new RuntimeException("Rol no encontrado con el ID: " + id));
         rolRepository.delete(rol);
     }
 
- 
-
-    public List<Rol> buscarTodosLosRoles() { //listar todos los roles
+    public List<Rol> listarRoles() {
         return rolRepository.findAll();
     }
 
-    //metodos personalizados
-    public List<Rol> buscarNombre(String nombre){ //nombre que manda el usario
-        String nombreLimpio= validarString(nombre);// limpiar el nombre que nos manda el usuario
-        return  rolRepository.findByNombre(nombreLimpio);// mostrar el rol buscado por el usuario
+    // Métodos personalizados
+    public List<Rol> listarNombre(String nombre) {
+        String nombreLimpio = validarString(nombre);
+        return rolRepository.findByNombre(nombreLimpio);
     }
 
-    //metodos privados 
-    private String  validarString(String nombre){ 
-        if (nombre ==null || nombre.toLowerCase().isEmpty()) {
-          new RuntimeException(" Rol  vacio o inexitente");
+    // Métodos privados
+    private String validarString(String nombre) {
+        if (nombre == null || nombre.isBlank()) {
+            throw new IllegalArgumentException("Rol vacío o inexistente");
         }
-        if (nombre.equals("comprador")|| nombre.equals("proveedor")
-            || nombre.equals("admin")) {
-            new  RuntimeException("Rol inexistente");
+        String nombreLimpio = nombre.strip().toLowerCase();
+        if (!ROLES_VALIDOS.contains(nombreLimpio)) {
+            throw new IllegalArgumentException("Rol inexistente: " + nombreLimpio);
         }
-        String nombreLimpio= nombre.toLowerCase().strip();
-        return  nombreLimpio;
-        
+        return nombreLimpio;
     }
 }
