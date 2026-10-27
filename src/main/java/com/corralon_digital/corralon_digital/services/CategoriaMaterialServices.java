@@ -32,7 +32,8 @@ public class CategoriaMaterialServices {
         categoriaExistente.setCategoria_padre(categoriaLimpia.getCategoria_padre());
         categoriaMaterialRepository.save(categoriaExistente);
     }
- public void eliminarCategoria(Long id) {
+    
+    public void eliminarCategoria(Long id) {
         CategoriaMaterial categoria = categoriaMaterialRepository.findById(id)
                 .orElseThrow(() -> new RuntimeException("Categoría no encontrada con el ID: " + id));
         categoriaMaterialRepository.delete(categoria);

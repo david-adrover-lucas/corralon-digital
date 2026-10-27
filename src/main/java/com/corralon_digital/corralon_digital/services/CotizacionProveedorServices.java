@@ -113,7 +113,8 @@ public class CotizacionProveedorServices {
         }
         return cotizacionLimpia;
     }
-        private String validarString(String valor, String campo) {
+      
+    private String validarString(String valor, String campo) {
         if (valor == null || valor.strip().isEmpty()) {
             throw new RuntimeException("Ingrese " + campo);
         }
