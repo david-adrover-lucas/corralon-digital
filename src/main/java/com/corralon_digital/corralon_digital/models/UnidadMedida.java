@@ -14,7 +14,7 @@ public class UnidadMedida {
     @Id
     @GeneratedValue(strategy = GenerationType.IDENTITY)
     @Column(name = "id_unidad")
-    private Long id_unidad;
+    private Long idUnidad;
 
     @Column(name = "nombre")
     private String nombre;
@@ -30,12 +30,12 @@ public UnidadMedida(String nombre, String abreviatura) {
         this.abreviatura = abreviatura;
     }
 
-    public Long getId_unidad() {
-        return id_unidad;
+    public Long getIdUnidad() {
+        return idUnidad;
     }
 
-    public void setId_unidad(Long id_unidad) {
-        this.id_unidad = id_unidad;
+    public void setIdUnidad(Long idUnidad) {
+        this.idUnidad = idUnidad;
     }
 
     public String getNombre() {

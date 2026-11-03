@@ -24,8 +24,8 @@ public class PedidoServices {
                 .orElseThrow(() -> new RuntimeException("Pedido no encontrado con el ID: " + id));
         Pedido pedidoLimpio = validarPedido(pedido);
         pedidoExistente.setUsuarioComprador(pedidoLimpio.getUsuarioComprador());
-        pedidoExistente.setEstado_general(pedidoLimpio.getEstado_general());
-        pedidoExistente.setTotal_general(pedidoLimpio.getTotal_general());
+        pedidoExistente.setEstadoGeneral(pedidoLimpio.getEstadoGeneral());
+        pedidoExistente.setTotalGeneral(pedidoLimpio.getTotalGeneral());
         pedidoRepository.save(pedidoExistente);
     }
     public void eliminarPedido(Long id) {
@@ -53,15 +53,15 @@ public class PedidoServices {
             throw new RuntimeException("Ingrese usuario comprador");
         }
         pedidoLimpio.setUsuarioComprador(pedido.getUsuarioComprador());
-        if (pedido.getEstado_general() == null || pedido.getEstado_general().strip().isEmpty()) {
-            pedidoLimpio.setEstado_general("pendiente");
+        if (pedido.getEstadoGeneral() == null || pedido.getEstadoGeneral().strip().isEmpty()) {
+            pedidoLimpio.setEstadoGeneral("pendiente");
         } else {
-            pedidoLimpio.setEstado_general(pedido.getEstado_general().strip().toLowerCase());
+            pedidoLimpio.setEstadoGeneral(pedido.getEstadoGeneral().strip().toLowerCase());
         }
-        if (pedido.getTotal_general() == null) {
-            pedidoLimpio.setTotal_general(BigDecimal.ZERO);
+        if (pedido.getTotalGeneral() == null) {
+            pedidoLimpio.setTotalGeneral(BigDecimal.ZERO);
         } else {
-            pedidoLimpio.setTotal_general(validarDecimal(pedido.getTotal_general(), "Total general"));
+            pedidoLimpio.setTotalGeneral(validarDecimal(pedido.getTotalGeneral(), "Total general"));
         }
         return pedidoLimpio;
     }

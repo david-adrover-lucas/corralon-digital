@@ -12,8 +12,8 @@ import java.time.LocalDateTime;
 @Repository 
 public interface PagoRepository extends JpaRepository<Pago, Long> {
     List<Pago> findByMonto(BigDecimal monto);
-    List<Pago> findByComision_plataforma(BigDecimal comision_plataforma);
+    List<Pago> findByComisionPlataforma(BigDecimal comisionPlataforma);
     List<Pago> findByEstado(String estado);
-    List<Pago> findByMetodPagos ( String metodoPago); 
-    List<Pago> findByFecha_pago (LocalDateTime desde, LocalDateTime hasta);
+    List<Pago> findByMetodoPago(String metodoPago);
+    List<Pago> findByFechaPagoBetween(LocalDateTime desde, LocalDateTime hasta);
 }

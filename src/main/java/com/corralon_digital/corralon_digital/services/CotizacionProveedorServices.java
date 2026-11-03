@@ -27,10 +27,10 @@ public class CotizacionProveedorServices {
         cotizacionExistente.setSolicitud(cotizacionLimpia.getSolicitud());
         cotizacionExistente.setEmpresaProveedor(cotizacionLimpia.getEmpresaProveedor());
         cotizacionExistente.setBeneficio(cotizacionLimpia.getBeneficio());
-        cotizacionExistente.setHoras_validez(cotizacionLimpia.getHoras_validez());
-        cotizacionExistente.setFecha_expiracion(cotizacionLimpia.getFecha_expiracion());
+        cotizacionExistente.setHorasValidez(cotizacionLimpia.getHorasValidez());
+        cotizacionExistente.setFechaExpiracion(cotizacionLimpia.getFechaExpiracion());
         cotizacionExistente.setSubtotal(cotizacionLimpia.getSubtotal());
-        cotizacionExistente.setMonto_descuento(cotizacionLimpia.getMonto_descuento());
+        cotizacionExistente.setMontoDescuento(cotizacionLimpia.getMontoDescuento());
         cotizacionExistente.setTotal(cotizacionLimpia.getTotal());
         cotizacionExistente.setEstado(cotizacionLimpia.getEstado());
         cotizacionProveedorRepository.save(cotizacionExistente);
@@ -60,7 +60,7 @@ public class CotizacionProveedorServices {
         if (hasta.isBefore(desde)) {
             throw new RuntimeException("Rango de fechas inválido");
         }
-        return cotizacionProveedorRepository.findByFechaExpiracion(desde, hasta);
+        return cotizacionProveedorRepository.findByFechaExpiracionBetween(desde, hasta);
     }
     public List<CotizacionProveedor> listarSubtotal(BigDecimal subtotal) {
         return cotizacionProveedorRepository.findBySubtotal(validarMonto(subtotal, "Subtotal"));
@@ -89,20 +89,20 @@ public class CotizacionProveedorServices {
         }
         cotizacionLimpia.setEmpresaProveedor(cotizacion.getEmpresaProveedor());
         cotizacionLimpia.setBeneficio(cotizacion.getBeneficio());
-        cotizacionLimpia.setHoras_validez(validarEntero(cotizacion.getHoras_validez(), "Horas de validez"));
-        if (cotizacion.getFecha_expiracion() == null) {
-            cotizacionLimpia.setFecha_expiracion(LocalDateTime.now().plusHours(cotizacionLimpia.getHoras_validez()));
+        cotizacionLimpia.setHorasValidez(validarEntero(cotizacion.getHorasValidez(), "Horas de validez"));
+        if (cotizacion.getFechaExpiracion() == null) {
+            cotizacionLimpia.setFechaExpiracion(LocalDateTime.now().plusHours(cotizacionLimpia.getHorasValidez()));
         } else {
-            cotizacionLimpia.setFecha_expiracion(cotizacion.getFecha_expiracion());
+            cotizacionLimpia.setFechaExpiracion(cotizacion.getFechaExpiracion());
         }
         cotizacionLimpia.setSubtotal(validarMonto(cotizacion.getSubtotal(), "Subtotal"));
-        if (cotizacion.getMonto_descuento() == null) {
-            cotizacionLimpia.setMonto_descuento(BigDecimal.ZERO);
+        if (cotizacion.getMontoDescuento() == null) {
+            cotizacionLimpia.setMontoDescuento(BigDecimal.ZERO);
         } else {
-            cotizacionLimpia.setMonto_descuento(validarMonto(cotizacion.getMonto_descuento(), "Monto de descuento"));
+            cotizacionLimpia.setMontoDescuento(validarMonto(cotizacion.getMontoDescuento(), "Monto de descuento"));
         }
         if (cotizacion.getTotal() == null) {
-            cotizacionLimpia.setTotal(cotizacionLimpia.getSubtotal().subtract(cotizacionLimpia.getMonto_descuento()));
+            cotizacionLimpia.setTotal(cotizacionLimpia.getSubtotal().subtract(cotizacionLimpia.getMontoDescuento()));
         } else {
             cotizacionLimpia.setTotal(validarMonto(cotizacion.getTotal(), "Total"));
         }

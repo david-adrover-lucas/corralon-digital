@@ -24,9 +24,9 @@ public class EnvioServices {
                 Envio envioLimpio = validarEnvio(envio);
         envioExistente.setOrden(envioLimpio.getOrden());
         envioExistente.setTransportista(envioLimpio.getTransportista());
-        envioExistente.setFecha_despacho(envioLimpio.getFecha_despacho());
-        envioExistente.setFecha_entrega_estimada(envioLimpio.getFecha_entrega_estimada());
-        envioExistente.setFecha_entrega_real(envioLimpio.getFecha_entrega_real());
+        envioExistente.setFechaDespacho(envioLimpio.getFechaDespacho());
+        envioExistente.setFechaEntregaEstimada(envioLimpio.getFechaEntregaEstimada());
+        envioExistente.setFechaEntregaReal(envioLimpio.getFechaEntregaReal());
         envioRepository.save(envioExistente);
     }
     public void eliminarEnvio(Long id) {
@@ -51,11 +51,11 @@ public class EnvioServices {
             throw new RuntimeException("Ingrese transportista");
         }
         envioLimpio.setTransportista(envio.getTransportista());
-        envioLimpio.setFecha_despacho(envio.getFecha_despacho());
-        envioLimpio.setFecha_entrega_estimada(envio.getFecha_entrega_estimada());
-        envioLimpio.setFecha_entrega_real(envio.getFecha_entrega_real());
-        if (envioLimpio.getFecha_despacho() != null && envioLimpio.getFecha_entrega_estimada() != null
-                && envioLimpio.getFecha_entrega_estimada().isBefore(envioLimpio.getFecha_despacho())) {
+        envioLimpio.setFechaDespacho(envio.getFechaDespacho());
+        envioLimpio.setFechaEntregaEstimada(envio.getFechaEntregaEstimada());
+        envioLimpio.setFechaEntregaReal(envio.getFechaEntregaReal());
+        if (envioLimpio.getFechaDespacho() != null && envioLimpio.getFechaEntregaEstimada() != null
+                && envioLimpio.getFechaEntregaEstimada().isBefore(envioLimpio.getFechaDespacho())) {
             throw new RuntimeException("La fecha de entrega estimada no puede ser anterior al despacho");
         }
         return envioLimpio;

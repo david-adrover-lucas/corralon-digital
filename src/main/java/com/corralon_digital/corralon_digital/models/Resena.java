@@ -19,7 +19,7 @@ public class Resena {
     @Id
     @GeneratedValue(strategy = GenerationType.IDENTITY)
     @Column(name = "id_resena")
-    private Long id_resena;
+    private Long idResena;
 
     @ManyToOne(fetch = FetchType.LAZY)
     @JoinColumn(name = "id_usuario_comprador")
@@ -54,12 +54,12 @@ public class Resena {
         this.fecha = fecha;
     }
 
-    public Long getId_resena() {
-        return id_resena;
+    public Long getIdResena() {
+        return idResena;
     }
 
-    public void setId_resena(Long id_resena) {
-        this.id_resena = id_resena;
+    public void setIdResena(Long idResena) {
+        this.idResena = idResena;
     }
 
     public Usuario getUsuarioComprador() {

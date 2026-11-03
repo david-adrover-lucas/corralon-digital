@@ -15,12 +15,11 @@ public class PagoServices {
     public PagoServices(PagoRepository pagoRepository) {
         this.pagoRepository = pagoRepository;
     }
-// Métodos públicos
-// CRUD
+
     public void guardarPago(Pago pago) {
         Pago pagoLimpio = validarPago(pago);
-        if (pagoLimpio.getFecha_pago() == null) {
-            pagoLimpio.setFecha_pago(LocalDateTime.now());
+        if (pagoLimpio.getFechaPago() == null) {
+            pagoLimpio.setFechaPago(LocalDateTime.now());
         }
         pagoRepository.save(pagoLimpio);
     }
@@ -30,9 +29,9 @@ public class PagoServices {
         Pago pagoLimpio = validarPago(pago);
         pagoExistente.setOrden(pagoLimpio.getOrden());
         pagoExistente.setMonto(pagoLimpio.getMonto());
-        pagoExistente.setComision_plataforma(pagoLimpio.getComision_plataforma());
+        pagoExistente.setComisionPlataforma(pagoLimpio.getComisionPlataforma());
         pagoExistente.setEstado(pagoLimpio.getEstado());
-        pagoExistente.setMetodo_pago(pagoLimpio.getMetodo_pago());
+        pagoExistente.setMetodoPago(pagoLimpio.getMetodoPago());
         pagoRepository.save(pagoExistente);
     }
 
@@ -49,13 +48,13 @@ public class PagoServices {
         return pagoRepository.findByMonto(validarMonto(monto, "Monto"));
     }
     public List<Pago> listarComisionPlataforma(BigDecimal comisionPlataforma) {
-        return pagoRepository.findByComision_plataforma(validarMonto(comisionPlataforma, "Comisión de plataforma"));
+        return pagoRepository.findByComisionPlataforma(validarMonto(comisionPlataforma, "Comisión de plataforma"));
     }
     public List<Pago> listarEstado(String estado) {
         return pagoRepository.findByEstado(validarString(estado, "Estado"));
     }
     public List<Pago> listarMetodoPago(String metodoPago) {
-        return pagoRepository.findByMetodPagos(validarString(metodoPago, "Método de pago"));
+        return pagoRepository.findByMetodoPago(validarString(metodoPago, "Método de pago"));
     }
     public List<Pago> listarFechaPago(LocalDateTime desde, LocalDateTime hasta) {
         if (desde == null || hasta == null) {
@@ -64,7 +63,7 @@ public class PagoServices {
         if (hasta.isBefore(desde)) {
             throw new RuntimeException("Rango de fechas inválido");
         }
-        return pagoRepository.findByFecha_pago(desde, hasta);
+        return pagoRepository.findByFechaPagoBetween(desde, hasta);
     }
     // Métodos privados
     private Pago validarPago(Pago pago) {
@@ -77,18 +76,18 @@ public class PagoServices {
         }
         pagoLimpio.setOrden(pago.getOrden());
         pagoLimpio.setMonto(validarMonto(pago.getMonto(), "Monto"));
-        if (pago.getComision_plataforma() == null) {
-            pagoLimpio.setComision_plataforma(BigDecimal.ZERO);
+        if (pago.getComisionPlataforma() == null) {
+            pagoLimpio.setComisionPlataforma(BigDecimal.ZERO);
         } else {
-            pagoLimpio.setComision_plataforma(validarMonto(pago.getComision_plataforma(), "Comisión de plataforma"));
+            pagoLimpio.setComisionPlataforma(validarMonto(pago.getComisionPlataforma(), "Comisión de plataforma"));
         }
         if (pago.getEstado() == null || pago.getEstado().strip().isEmpty()) {
             pagoLimpio.setEstado("pendiente");
         } else {
             pagoLimpio.setEstado(pago.getEstado().strip().toLowerCase());
         }
-        pagoLimpio.setFecha_pago(pago.getFecha_pago());
-        pagoLimpio.setMetodo_pago(validarString(pago.getMetodo_pago(), "Método de pago"));
+        pagoLimpio.setFechaPago(pago.getFechaPago());
+        pagoLimpio.setMetodoPago(validarString(pago.getMetodoPago(), "Método de pago"));
         return pagoLimpio;
     }
     private String validarString(String valor, String campo) {

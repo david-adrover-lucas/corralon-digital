@@ -23,10 +23,10 @@ public class PlanoServices {
                 .orElseThrow(() -> new RuntimeException("Plano no encontrado con el ID: " + id));
         Plano planoLimpio = validarPlano(plano);
         planoExistente.setLista(planoLimpio.getLista());
-        planoExistente.setUrl_archivo(planoLimpio.getUrl_archivo());
-        planoExistente.setEstado_procesamiento(planoLimpio.getEstado_procesamiento());
-        planoExistente.setResultado_json(planoLimpio.getResultado_json());
-        planoExistente.setMensaje_error(planoLimpio.getMensaje_error());
+        planoExistente.setUrlArchivo(planoLimpio.getUrlArchivo());
+        planoExistente.setEstadoProcesamiento(planoLimpio.getEstadoProcesamiento());
+        planoExistente.setResultadoJson(planoLimpio.getResultadoJson());
+        planoExistente.setMensajeError(planoLimpio.getMensajeError());
         planoRepository.save(planoExistente);
     }
     public void eliminarPlano(Long id) {
@@ -63,14 +63,14 @@ public class PlanoServices {
             throw new RuntimeException("Ingrese lista de materiales");
         }
         planoLimpio.setLista(plano.getLista());
-        planoLimpio.setUrl_archivo(validarString(plano.getUrl_archivo(), "URL de archivo"));
-        if (plano.getEstado_procesamiento() == null || plano.getEstado_procesamiento().strip().isEmpty()) {
-            planoLimpio.setEstado_procesamiento("pendiente");
+        planoLimpio.setUrlArchivo(validarString(plano.getUrlArchivo(), "URL de archivo"));
+        if (plano.getEstadoProcesamiento() == null || plano.getEstadoProcesamiento().strip().isEmpty()) {
+            planoLimpio.setEstadoProcesamiento("pendiente");
         } else {
-            planoLimpio.setEstado_procesamiento(plano.getEstado_procesamiento().strip().toLowerCase());
+            planoLimpio.setEstadoProcesamiento(plano.getEstadoProcesamiento().strip().toLowerCase());
         }
-        planoLimpio.setResultado_json(validarOpcional(plano.getResultado_json()));
-        planoLimpio.setMensaje_error(validarOpcional(plano.getMensaje_error()));
+        planoLimpio.setResultadoJson(validarOpcional(plano.getResultadoJson()));
+        planoLimpio.setMensajeError(validarOpcional(plano.getMensajeError()));
         return planoLimpio;
     }
     private String validarString(String valor, String campo) {

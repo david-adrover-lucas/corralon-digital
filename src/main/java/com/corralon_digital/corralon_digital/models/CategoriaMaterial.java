@@ -16,7 +16,7 @@ public class CategoriaMaterial {
     @Id
     @GeneratedValue(strategy = GenerationType.IDENTITY)
     @Column(name = "id_categoria")
-    private Long id_categoria;
+    private Long idCategoria;
 
     @Column(name = "nombre")
     private String nombre;
@@ -26,23 +26,23 @@ public class CategoriaMaterial {
 
     @ManyToOne(fetch = FetchType.LAZY)
     @JoinColumn(name = "id_categoria_padre")
-    private CategoriaMaterial categoria_padre;
+    private CategoriaMaterial categoriaPadre;
 
     public CategoriaMaterial() {
     }
 
-    public CategoriaMaterial(String nombre, String descripcion, CategoriaMaterial categoria_padre) {
+    public CategoriaMaterial(String nombre, String descripcion, CategoriaMaterial categoriaPadre) {
         this.nombre = nombre;
         this.descripcion = descripcion;
-        this.categoria_padre = categoria_padre;
+        this.categoriaPadre = categoriaPadre;
     }
 
-    public Long getId_categoria() {
-        return id_categoria;
+    public Long getIdCategoria() {
+        return idCategoria;
     }
 
-    public void setId_categoria(Long id_categoria) {
-        this.id_categoria = id_categoria;
+    public void setIdCategoria(Long idCategoria) {
+        this.idCategoria = idCategoria;
     }
 
     public String getNombre() {
@@ -61,12 +61,12 @@ public class CategoriaMaterial {
         this.descripcion = descripcion;
     }
 
-    public CategoriaMaterial getCategoria_padre() {
-        return categoria_padre;
+    public CategoriaMaterial getCategoriaPadre() {
+        return categoriaPadre;
     }
 
-    public void setCategoria_padre(CategoriaMaterial categoria_padre) {
-        this.categoria_padre = categoria_padre;
+    public void setCategoriaPadre(CategoriaMaterial categoriaPadre) {
+        this.categoriaPadre = categoriaPadre;
     }
 
 }

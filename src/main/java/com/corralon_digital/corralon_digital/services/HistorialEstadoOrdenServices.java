@@ -18,8 +18,8 @@ public class HistorialEstadoOrdenServices {
     // CRUD
     public void guardarHistorial(HistorialEstadoOrden historial) {
         HistorialEstadoOrden historialLimpio = validarHistorial(historial);
-        if (historialLimpio.getFecha_hora() == null) {
-            historialLimpio.setFecha_hora(LocalDateTime.now());
+        if (historialLimpio.getFechaHora() == null) {
+            historialLimpio.setFechaHora(LocalDateTime.now());
         }
         historialEstadoOrdenRepository.save(historialLimpio);
     }
@@ -57,7 +57,7 @@ public class HistorialEstadoOrdenServices {
         if (hasta.isBefore(desde)) {
             throw new RuntimeException("Rango de fechas inválido");
         }
-        return historialEstadoOrdenRepository.findByFechaHora(desde, hasta);
+        return historialEstadoOrdenRepository.findByFechaHoraBetween(desde, hasta);
     }
  // Métodos privados
     private HistorialEstadoOrden validarHistorial(HistorialEstadoOrden historial) {
@@ -70,7 +70,7 @@ public class HistorialEstadoOrdenServices {
         }
         historialLimpio.setOrden(historial.getOrden());
         historialLimpio.setEstado(validarString(historial.getEstado(), "Estado").toLowerCase());
-        historialLimpio.setFecha_hora(historial.getFecha_hora());
+        historialLimpio.setFechaHora(historial.getFechaHora());
         historialLimpio.setObservacion(validarOpcional(historial.getObservacion()));
         return historialLimpio;
     }

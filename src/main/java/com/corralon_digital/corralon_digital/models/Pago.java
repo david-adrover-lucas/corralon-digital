@@ -19,7 +19,7 @@ public class Pago {
     @Id
     @GeneratedValue(strategy = GenerationType.IDENTITY)
     @Column(name = "id_pago")
-    private Long id_pago;
+    private Long idPago;
 
     @OneToOne(fetch = FetchType.LAZY)
     @JoinColumn(name = "id_orden", unique = true)
@@ -29,35 +29,35 @@ public class Pago {
     private BigDecimal monto;
 
     @Column(name = "comision_plataforma", precision = 14, scale = 2)
-    private BigDecimal comision_plataforma;
+    private BigDecimal comisionPlataforma;
 
     @Column(name = "estado")
     private String estado;
 
     @Column(name = "fecha_pago")
-    private LocalDateTime fecha_pago;
+    private LocalDateTime fechaPago;
 
     @Column(name = "metodo_pago")
-    private String metodo_pago;
+    private String metodoPago;
 
     public Pago() {
     }
 
-    public Pago(OrdenProveedor orden, BigDecimal monto, BigDecimal comision_plataforma, String estado, LocalDateTime fecha_pago, String metodo_pago) {
+    public Pago(OrdenProveedor orden, BigDecimal monto, BigDecimal comisionPlataforma, String estado, LocalDateTime fechaPago, String metodoPago) {
         this.orden = orden;
         this.monto = monto;
-        this.comision_plataforma = comision_plataforma;
+        this.comisionPlataforma = comisionPlataforma;
         this.estado = estado;
-        this.fecha_pago = fecha_pago;
-        this.metodo_pago = metodo_pago;
+        this.fechaPago = fechaPago;
+        this.metodoPago = metodoPago;
     }
 
-    public Long getId_pago() {
-        return id_pago;
+    public Long getIdPago() {
+        return idPago;
     }
 
-    public void setId_pago(Long id_pago) {
-        this.id_pago = id_pago;
+    public void setIdPago(Long idPago) {
+        this.idPago = idPago;
     }
 
     public OrdenProveedor getOrden() {
@@ -76,12 +76,12 @@ public class Pago {
         this.monto = monto;
     }
 
-    public BigDecimal getComision_plataforma() {
-        return comision_plataforma;
+    public BigDecimal getComisionPlataforma() {
+        return comisionPlataforma;
     }
 
-    public void setComision_plataforma(BigDecimal comision_plataforma) {
-        this.comision_plataforma = comision_plataforma;
+    public void setComisionPlataforma(BigDecimal comisionPlataforma) {
+        this.comisionPlataforma = comisionPlataforma;
     }
 
     public String getEstado() {
@@ -92,20 +92,20 @@ public class Pago {
         this.estado = estado;
     }
 
-    public LocalDateTime getFecha_pago() {
-        return fecha_pago;
+    public LocalDateTime getFechaPago() {
+        return fechaPago;
     }
 
-    public void setFecha_pago(LocalDateTime fecha_pago) {
-        this.fecha_pago = fecha_pago;
+    public void setFechaPago(LocalDateTime fechaPago) {
+        this.fechaPago = fechaPago;
     }
 
-    public String getMetodo_pago() {
-        return metodo_pago;
+    public String getMetodoPago() {
+        return metodoPago;
     }
 
-    public void setMetodo_pago(String metodo_pago) {
-        this.metodo_pago = metodo_pago;
+    public void setMetodoPago(String metodoPago) {
+        this.metodoPago = metodoPago;
     }
 
 }

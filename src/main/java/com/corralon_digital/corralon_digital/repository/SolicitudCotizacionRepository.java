@@ -11,6 +11,6 @@ import org.springframework.stereotype.Repository;
 @Repository 
 public interface SolicitudCotizacionRepository extends JpaRepository<SolicitudCotizacion, Long> {
 List<SolicitudCotizacion> findByFechaSolicitud (LocalDateTime fechaSolicitud);
-List<SolicitudCotizacion> findByFechaSolicitud (LocalDateTime desde, LocalDateTime hasta);
+List<SolicitudCotizacion> findByFechaSolicitudBetween (LocalDateTime desde, LocalDateTime hasta);
 
 }

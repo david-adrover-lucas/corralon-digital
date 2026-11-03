@@ -18,16 +18,16 @@ public class Usuario {
     @Id
     @GeneratedValue(strategy = GenerationType.IDENTITY)
     @Column(name = "id_usuario")
-    private Long id_usuario;
+    private Long idUsuario;
 
     @Column(name = "nombre_completo")
-    private String nombre_completo;
+    private String nombreCompleto;
 
     @Column(name = "email")
     private String email;
 
     @Column(name = "password_hash")
-    private String password_hash;
+    private String passwordHash;
 
     @Column(name = "dni")
     private String dni;
@@ -46,37 +46,37 @@ public class Usuario {
     private String estado;
 
     @Column(name = "fecha_registro")
-    private LocalDateTime fecha_registro;
+    private LocalDateTime fechaRegistro;
 
     public Usuario() {
     }
 
-public Usuario(String nombre_completo, String email, String password_hash, String dni, String direccion, String telefono, Rol rol, String estado, LocalDateTime fecha_registro) {
-        this.nombre_completo = nombre_completo;
+public Usuario(String nombreCompleto, String email, String passwordHash, String dni, String direccion, String telefono, Rol rol, String estado, LocalDateTime fechaRegistro) {
+        this.nombreCompleto = nombreCompleto;
         this.email = email;
-        this.password_hash = password_hash;
+        this.passwordHash = passwordHash;
         this.dni = dni;
         this.direccion = direccion;
         this.telefono = telefono;
         this.rol = rol;
         this.estado = estado;
-        this.fecha_registro = fecha_registro;
+        this.fechaRegistro = fechaRegistro;
     }
 
-    public Long getId_usuario() {
-        return id_usuario;
+    public Long getIdUsuario() {
+        return idUsuario;
     }
 
-    public void setId_usuario(Long id_usuario) {
-        this.id_usuario = id_usuario;
+    public void setIdUsuario(Long idUsuario) {
+        this.idUsuario = idUsuario;
     }
 
-    public String getNombre_completo() {
-        return nombre_completo;
+    public String getNombreCompleto() {
+        return nombreCompleto;
     }
 
-    public void setNombre_completo(String nombre_completo) {
-        this.nombre_completo = nombre_completo;
+    public void setNombreCompleto(String nombreCompleto) {
+        this.nombreCompleto = nombreCompleto;
     }
 
     public String getEmail() {
@@ -87,12 +87,12 @@ public Usuario(String nombre_completo, String email, String password_hash, Strin
         this.email = email;
     }
 
-    public String getPassword_hash() {
-        return password_hash;
+    public String getPasswordHash() {
+        return passwordHash;
     }
 
-    public void setPassword_hash(String password_hash) {
-        this.password_hash = password_hash;
+    public void setPasswordHash(String passwordHash) {
+        this.passwordHash = passwordHash;
     }
 
     public String getDni() {
@@ -135,12 +135,12 @@ public Usuario(String nombre_completo, String email, String password_hash, Strin
         this.estado = estado;
     }
 
-    public LocalDateTime getFecha_registro() {
-        return fecha_registro;
+    public LocalDateTime getFechaRegistro() {
+        return fechaRegistro;
     }
 
-    public void setFecha_registro(LocalDateTime fecha_registro) {
-        this.fecha_registro = fecha_registro;
+    public void setFechaRegistro(LocalDateTime fechaRegistro) {
+        this.fechaRegistro = fechaRegistro;
     }
 
 }

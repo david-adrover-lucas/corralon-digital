@@ -10,11 +10,11 @@ import org.springframework.stereotype.Repository;
 
 @Repository 
 public interface UsuarioRepository extends JpaRepository<Usuario, Long> {
-List <Usuario> findByNombre_completo (String nombre);
+List <Usuario> findByNombreCompleto (String nombre);
 List <Usuario> findByEmail (String email);
 List <Usuario> findByTelefono (String telefono);
 List <Usuario> findByDni (String dni);
 List <Usuario> findByDireccion (String direccion);
 List <Usuario> findByEstado (String estado);
-List <Usuario> findByFecha_registro (LocalDateTime fecha_registro);
+List <Usuario> findByFechaRegistro (LocalDateTime fechaRegistro);
 }

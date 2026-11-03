@@ -19,7 +19,7 @@ public class Envio {
     @Id
     @GeneratedValue(strategy = GenerationType.IDENTITY)
     @Column(name = "id_envio")
-    private Long id_envio;
+    private Long idEnvio;
 
     @OneToOne(fetch = FetchType.LAZY)
     @JoinColumn(name = "id_orden", unique = true)
@@ -30,31 +30,31 @@ public class Envio {
     private Transportista transportista;
 
     @Column(name = "fecha_despacho")
-    private LocalDateTime fecha_despacho;
+    private LocalDateTime fechaDespacho;
 
     @Column(name = "fecha_entrega_estimada")
-    private LocalDateTime fecha_entrega_estimada;
+    private LocalDateTime fechaEntregaEstimada;
 
     @Column(name = "fecha_entrega_real")
-    private LocalDateTime fecha_entrega_real;
+    private LocalDateTime fechaEntregaReal;
 
     public Envio() {
     }
 
-public Envio(OrdenProveedor orden, Transportista transportista, LocalDateTime fecha_despacho, LocalDateTime fecha_entrega_estimada, LocalDateTime fecha_entrega_real) {
+public Envio(OrdenProveedor orden, Transportista transportista, LocalDateTime fechaDespacho, LocalDateTime fechaEntregaEstimada, LocalDateTime fechaEntregaReal) {
         this.orden = orden;
         this.transportista = transportista;
-        this.fecha_despacho = fecha_despacho;
-        this.fecha_entrega_estimada = fecha_entrega_estimada;
-        this.fecha_entrega_real = fecha_entrega_real;
+        this.fechaDespacho = fechaDespacho;
+        this.fechaEntregaEstimada = fechaEntregaEstimada;
+        this.fechaEntregaReal = fechaEntregaReal;
     }
 
-    public Long getId_envio() {
-        return id_envio;
+    public Long getIdEnvio() {
+        return idEnvio;
     }
 
-    public void setId_envio(Long id_envio) {
-        this.id_envio = id_envio;
+    public void setIdEnvio(Long idEnvio) {
+        this.idEnvio = idEnvio;
     }
 
     public OrdenProveedor getOrden() {
@@ -73,28 +73,28 @@ public Envio(OrdenProveedor orden, Transportista transportista, LocalDateTime fe
         this.transportista = transportista;
     }
 
-    public LocalDateTime getFecha_despacho() {
-        return fecha_despacho;
+    public LocalDateTime getFechaDespacho() {
+        return fechaDespacho;
     }
 
-    public void setFecha_despacho(LocalDateTime fecha_despacho) {
-        this.fecha_despacho = fecha_despacho;
+    public void setFechaDespacho(LocalDateTime fechaDespacho) {
+        this.fechaDespacho = fechaDespacho;
     }
 
-    public LocalDateTime getFecha_entrega_estimada() {
-        return fecha_entrega_estimada;
+    public LocalDateTime getFechaEntregaEstimada() {
+        return fechaEntregaEstimada;
     }
 
-    public void setFecha_entrega_estimada(LocalDateTime fecha_entrega_estimada) {
-        this.fecha_entrega_estimada = fecha_entrega_estimada;
+    public void setFechaEntregaEstimada(LocalDateTime fechaEntregaEstimada) {
+        this.fechaEntregaEstimada = fechaEntregaEstimada;
     }
 
-    public LocalDateTime getFecha_entrega_real() {
-        return fecha_entrega_real;
+    public LocalDateTime getFechaEntregaReal() {
+        return fechaEntregaReal;
     }
 
-    public void setFecha_entrega_real(LocalDateTime fecha_entrega_real) {
-        this.fecha_entrega_real = fecha_entrega_real;
+    public void setFechaEntregaReal(LocalDateTime fechaEntregaReal) {
+        this.fechaEntregaReal = fechaEntregaReal;
     }
 
 }

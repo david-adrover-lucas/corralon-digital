@@ -19,8 +19,8 @@ public class SolicitudCotizacionServices {
 // // CRUD
     public void guardarSolicitud(SolicitudCotizacion solicitud) {
         SolicitudCotizacion solicitudLimpia = validarSolicitud(solicitud);
-        if (solicitudLimpia.getFecha_solicitud() == null) {
-            solicitudLimpia.setFecha_solicitud(LocalDateTime.now());
+        if (solicitudLimpia.getFechaSolicitud() == null) {
+            solicitudLimpia.setFechaSolicitud(LocalDateTime.now());
         }
         solicitudCotizacionRepository.save(solicitudLimpia);
     }
@@ -54,7 +54,7 @@ public class SolicitudCotizacionServices {
         if (hasta.isBefore(desde)) {
             throw new RuntimeException("Rango de fechas inválido");
         }
-        return solicitudCotizacionRepository.findByFechaSolicitud(desde, hasta);
+        return solicitudCotizacionRepository.findByFechaSolicitudBetween(desde, hasta);
     }
     // Métodos privados
     private SolicitudCotizacion validarSolicitud(SolicitudCotizacion solicitud) {
@@ -70,7 +70,7 @@ public class SolicitudCotizacionServices {
             throw new RuntimeException("Ingrese usuario comprador");
         }
         solicitudLimpia.setUsuarioComprador(solicitud.getUsuarioComprador());
-        solicitudLimpia.setFecha_solicitud(solicitud.getFecha_solicitud());
+        solicitudLimpia.setFechaSolicitud(solicitud.getFechaSolicitud());
         return solicitudLimpia;
     }
 }

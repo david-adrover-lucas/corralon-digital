@@ -18,8 +18,8 @@ public class ListaMaterialesServices {
     // CRUD
     public void guardarLista(ListaMateriales lista) {
         ListaMateriales listaLimpia = validarLista(lista);
-        if (listaLimpia.getFecha_creacion() == null) {
-            listaLimpia.setFecha_creacion(LocalDateTime.now());
+        if (listaLimpia.getFechaCreacion() == null) {
+            listaLimpia.setFechaCreacion(LocalDateTime.now());
         }
         listaMaterialesRepository.save(listaLimpia);
     }
@@ -42,7 +42,7 @@ public class ListaMaterialesServices {
     }
     public List<ListaMateriales> listarFechaCreacion(LocalDateTime desde, LocalDateTime hasta) {
         validarRangoFechas(desde, hasta);
-        return listaMaterialesRepository.findByFechaCreacion(desde, hasta);
+        return listaMaterialesRepository.findByFechaCreacionBetween(desde, hasta);
     }
     // Métodos privados
     private ListaMateriales validarLista(ListaMateriales lista) {
@@ -56,7 +56,7 @@ public class ListaMaterialesServices {
         listaLimpia.setUsuarioComprador(lista.getUsuarioComprador());
         listaLimpia.setNombre(validarString(lista.getNombre(), "Nombre"));
         listaLimpia.setOrigen(validarString(lista.getOrigen(), "Origen"));
-        listaLimpia.setFecha_creacion(lista.getFecha_creacion());
+        listaLimpia.setFechaCreacion(lista.getFechaCreacion());
         return listaLimpia;
     }
     private String validarString(String valor, String campo) {

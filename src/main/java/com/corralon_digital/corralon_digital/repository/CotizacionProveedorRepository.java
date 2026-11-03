@@ -13,7 +13,7 @@ import org.springframework.stereotype.Repository;
 public interface CotizacionProveedorRepository extends JpaRepository<CotizacionProveedor, Long> {
 List<CotizacionProveedor> findByHorasValidez (Integer horasValidez);
 List<CotizacionProveedor> findByFechaExpiracion (LocalDateTime fechaExpiracion);
-List<CotizacionProveedor> findByFechaExpiracion (LocalDateTime desde, LocalDateTime hasta);
+List<CotizacionProveedor> findByFechaExpiracionBetween (LocalDateTime desde, LocalDateTime hasta);
 List<CotizacionProveedor> findBySubtotal (BigDecimal subtotal);
 List<CotizacionProveedor> findByMontoDescuento (BigDecimal montoDescuento);
 List<CotizacionProveedor> findByTotal (BigDecimal total);

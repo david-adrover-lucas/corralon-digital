@@ -8,13 +8,18 @@ import com.corralon_digital.corralon_digital.models.TipoEmpresa;
 import java.util.List;
 
 import org.springframework.data.jpa.repository.JpaRepository;
+import org.springframework.data.jpa.repository.Query;
 import org.springframework.stereotype.Repository;
 
 @Repository 
 public interface EmpresaRepository extends JpaRepository<Empresa, Long> {
-    List<Empresa> findByRazon_social (String razon_social);
+    @Query("select e from Empresa e where e.razonSocial = ?1")
+    List<Empresa> findByRazonSocial (String razonSocial);
     List<Empresa> findByCuit (String cuit);
-    List<Empresa> findByCondicion_iva (CondicionIVA condicion_iva);
-    List<Empresa> findByTipo_empresa (TipoEmpresa tipo_empresa);
-    List<Empresa> findByEstado_aprobacion (EstadoAprobacion estado_aprobacion);
+    @Query("select e from Empresa e where e.condicionIva = ?1")
+    List<Empresa> findByCondicionIva (CondicionIVA condicionIva);
+    @Query("select e from Empresa e where e.tipoEmpresa = ?1")
+    List<Empresa> findByTipoEmpresa (TipoEmpresa tipoEmpresa);
+    @Query("select e from Empresa e where e.estadoAprobacion = ?1")
+    List<Empresa> findByEstadoAprobacion (EstadoAprobacion estadoAprobacion);
 }

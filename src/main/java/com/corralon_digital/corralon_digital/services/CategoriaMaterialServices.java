@@ -29,7 +29,7 @@ public class CategoriaMaterialServices {
         CategoriaMaterial categoriaLimpia = validarCategoria(categoria);
         categoriaExistente.setNombre(categoriaLimpia.getNombre());
         categoriaExistente.setDescripcion(categoriaLimpia.getDescripcion());
-        categoriaExistente.setCategoria_padre(categoriaLimpia.getCategoria_padre());
+        categoriaExistente.setCategoriaPadre(categoriaLimpia.getCategoriaPadre());
         categoriaMaterialRepository.save(categoriaExistente);
     }
     
@@ -58,7 +58,7 @@ public class CategoriaMaterialServices {
         CategoriaMaterial categoriaLimpia = new CategoriaMaterial();
         categoriaLimpia.setNombre(validarString(categoria.getNombre(), "Nombre"));
         categoriaLimpia.setDescripcion(validarDescripcion(categoria.getDescripcion()));
-        categoriaLimpia.setCategoria_padre(validarCategoriaPadre(categoria.getCategoria_padre()));
+        categoriaLimpia.setCategoriaPadre(validarCategoriaPadre(categoria.getCategoriaPadre()));
         return categoriaLimpia;
     }
 
@@ -77,11 +77,11 @@ public class CategoriaMaterialServices {
     }
 
     private CategoriaMaterial validarCategoriaPadre(CategoriaMaterial categoriaPadre) {
-        if (categoriaPadre == null || categoriaPadre.getId_categoria() == null) {
+        if (categoriaPadre == null || categoriaPadre.getIdCategoria() == null) {
             return null;
         }
-        return categoriaMaterialRepository.findById(categoriaPadre.getId_categoria())
+        return categoriaMaterialRepository.findById(categoriaPadre.getIdCategoria())
                 .orElseThrow(() -> new RuntimeException(
-                        "Categoría padre no encontrada con el ID: " + categoriaPadre.getId_categoria()));
+                        "Categoría padre no encontrada con el ID: " + categoriaPadre.getIdCategoria()));
     }
 }

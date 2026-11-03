@@ -62,7 +62,7 @@ public class ResenaServices {
         if (hasta.isBefore(desde)) {
             throw new RuntimeException("Rango de fechas inválido");
         }
-        return resenaRepository.findByFecha(desde, hasta);
+        return resenaRepository.findByFechaBetween(desde, hasta);
     }
 // Métodos privados
     private Resena validarResena(Resena resena) {

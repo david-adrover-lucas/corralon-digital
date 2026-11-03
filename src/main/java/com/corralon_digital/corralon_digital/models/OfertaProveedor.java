@@ -19,7 +19,7 @@ public class OfertaProveedor {
     @Id
     @GeneratedValue(strategy = GenerationType.IDENTITY)
     @Column(name = "id_oferta")
-    private Long id_oferta;
+    private Long idOferta;
 
     @ManyToOne(fetch = FetchType.LAZY)
     @JoinColumn(name = "id_empresa_proveedor")
@@ -36,7 +36,7 @@ public class OfertaProveedor {
     private BigDecimal stock;
 
     @Column(name = "stock_actualizado_en")
-    private LocalDateTime stock_actualizado_en;
+    private LocalDateTime stockActualizadoEn;
 
     @Column(name = "activo")
     private Boolean activo;
@@ -44,21 +44,21 @@ public class OfertaProveedor {
     public OfertaProveedor() {
     }
 
-    public OfertaProveedor(Empresa empresaProveedor, Producto producto, BigDecimal precio, BigDecimal stock, LocalDateTime stock_actualizado_en, Boolean activo) {
+    public OfertaProveedor(Empresa empresaProveedor, Producto producto, BigDecimal precio, BigDecimal stock, LocalDateTime stockActualizadoEn, Boolean activo) {
         this.empresaProveedor = empresaProveedor;
         this.producto = producto;
         this.precio = precio;
         this.stock = stock;
-        this.stock_actualizado_en = stock_actualizado_en;
+        this.stockActualizadoEn = stockActualizadoEn;
         this.activo = activo;
     }
 
-    public Long getId_oferta() {
-        return id_oferta;
+    public Long getIdOferta() {
+        return idOferta;
     }
 
-    public void setId_oferta(Long id_oferta) {
-        this.id_oferta = id_oferta;
+    public void setIdOferta(Long idOferta) {
+        this.idOferta = idOferta;
     }
 
     public Empresa getEmpresaProveedor() {
@@ -93,12 +93,12 @@ public class OfertaProveedor {
         this.stock = stock;
     }
 
-    public LocalDateTime getStock_actualizado_en() {
-        return stock_actualizado_en;
+    public LocalDateTime getStockActualizadoEn() {
+        return stockActualizadoEn;
     }
 
-    public void setStock_actualizado_en(LocalDateTime stock_actualizado_en) {
-        this.stock_actualizado_en = stock_actualizado_en;
+    public void setStockActualizadoEn(LocalDateTime stockActualizadoEn) {
+        this.stockActualizadoEn = stockActualizadoEn;
     }
 
     public Boolean getActivo() {

@@ -13,5 +13,5 @@ public interface ResenaRepository extends JpaRepository<Resena, Long> {
 List<Resena> findByPuntaje (Integer puntaje);
 List<Resena> findByComentario (String comentario);
 List<Resena> findByFecha (LocalDateTime fecha);
-List<Resena> findByFecha (LocalDateTime desde, LocalDateTime hasta);
+List<Resena> findByFechaBetween (LocalDateTime desde, LocalDateTime hasta);
 }

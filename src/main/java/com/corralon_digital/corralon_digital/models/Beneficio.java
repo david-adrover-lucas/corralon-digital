@@ -18,7 +18,7 @@ public class Beneficio {
     @Id
     @GeneratedValue(strategy = GenerationType.IDENTITY)
     @Column(name = "id_beneficio")
-    private Long id_beneficio;
+    private Long idBeneficio;
 
     @ManyToOne(fetch = FetchType.LAZY)
     @JoinColumn(name = "id_empresa_proveedor")
@@ -34,29 +34,29 @@ public class Beneficio {
     private BigDecimal valor;
 
     @Column(name = "es_porcentaje")
-    private Boolean es_porcentaje;
+    private Boolean esPorcentaje;
 
     @Column(name = "condicion_monto_minimo", precision = 14, scale = 2)
-    private BigDecimal condicion_monto_minimo;
+    private BigDecimal condicionMontoMinimo;
 
     public Beneficio() {
     }
 
-    public Beneficio(Empresa empresa, String tipo, String descripcion, BigDecimal valor, Boolean es_porcentaje, BigDecimal condicion_monto_minimo) {
+    public Beneficio(Empresa empresa, String tipo, String descripcion, BigDecimal valor, Boolean esPorcentaje, BigDecimal condicionMontoMinimo) {
         this.empresa = empresa;
         this.tipo = tipo;
         this.descripcion = descripcion;
         this.valor = valor;
-        this.es_porcentaje = es_porcentaje;
-        this.condicion_monto_minimo = condicion_monto_minimo;
+        this.esPorcentaje = esPorcentaje;
+        this.condicionMontoMinimo = condicionMontoMinimo;
     }
 
-    public Long getId_beneficio() {
-        return id_beneficio;
+    public Long getIdBeneficio() {
+        return idBeneficio;
     }
 
-    public void setId_beneficio(Long id_beneficio) {
-        this.id_beneficio = id_beneficio;
+    public void setIdBeneficio(Long idBeneficio) {
+        this.idBeneficio = idBeneficio;
     }
 
     public Empresa getEmpresa() {
@@ -91,20 +91,20 @@ public class Beneficio {
         this.valor = valor;
     }
 
-    public Boolean getEs_porcentaje() {
-        return es_porcentaje;
+    public Boolean getEsPorcentaje() {
+        return esPorcentaje;
     }
 
-    public void setEs_porcentaje(Boolean es_porcentaje) {
-        this.es_porcentaje = es_porcentaje;
+    public void setEsPorcentaje(Boolean esPorcentaje) {
+        this.esPorcentaje = esPorcentaje;
     }
 
-    public BigDecimal getCondicion_monto_minimo() {
-        return condicion_monto_minimo;
+    public BigDecimal getCondicionMontoMinimo() {
+        return condicionMontoMinimo;
     }
 
-    public void setCondicion_monto_minimo(BigDecimal condicion_monto_minimo) {
-        this.condicion_monto_minimo = condicion_monto_minimo;
+    public void setCondicionMontoMinimo(BigDecimal condicionMontoMinimo) {
+        this.condicionMontoMinimo = condicionMontoMinimo;
     }
 
 }

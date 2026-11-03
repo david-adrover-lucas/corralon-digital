@@ -18,7 +18,7 @@ public class HistorialEstadoOrden {
     @Id
     @GeneratedValue(strategy = GenerationType.IDENTITY)
     @Column(name = "id_historial")
-    private Long id_historial;
+    private Long idHistorial;
 
     @ManyToOne(fetch = FetchType.LAZY)
     @JoinColumn(name = "id_orden")
@@ -28,7 +28,7 @@ public class HistorialEstadoOrden {
     private String estado;
 
     @Column(name = "fecha_hora")
-    private LocalDateTime fecha_hora;
+    private LocalDateTime fechaHora;
 
     @Column(name = "observacion")
     private String observacion;
@@ -36,19 +36,19 @@ public class HistorialEstadoOrden {
     public HistorialEstadoOrden() {
     }
 
-public HistorialEstadoOrden(OrdenProveedor orden, String estado, LocalDateTime fecha_hora, String observacion) {
+public HistorialEstadoOrden(OrdenProveedor orden, String estado, LocalDateTime fechaHora, String observacion) {
         this.orden = orden;
         this.estado = estado;
-        this.fecha_hora = fecha_hora;
+        this.fechaHora = fechaHora;
         this.observacion = observacion;
     }
 
-    public Long getId_historial() {
-        return id_historial;
+    public Long getIdHistorial() {
+        return idHistorial;
     }
 
-    public void setId_historial(Long id_historial) {
-        this.id_historial = id_historial;
+    public void setIdHistorial(Long idHistorial) {
+        this.idHistorial = idHistorial;
     }
 
     public OrdenProveedor getOrden() {
@@ -67,12 +67,12 @@ public HistorialEstadoOrden(OrdenProveedor orden, String estado, LocalDateTime f
         this.estado = estado;
     }
 
-    public LocalDateTime getFecha_hora() {
-        return fecha_hora;
+    public LocalDateTime getFechaHora() {
+        return fechaHora;
     }
 
-    public void setFecha_hora(LocalDateTime fecha_hora) {
-        this.fecha_hora = fecha_hora;
+    public void setFechaHora(LocalDateTime fechaHora) {
+        this.fechaHora = fechaHora;
     }
 
     public String getObservacion() {

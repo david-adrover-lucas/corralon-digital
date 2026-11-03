@@ -18,7 +18,7 @@ public class ItemCotizacion {
     @Id
     @GeneratedValue(strategy = GenerationType.IDENTITY)
     @Column(name = "id_item_cotizacion")
-    private Long id_item_cotizacion;
+    private Long idItemCotizacion;
 
     @ManyToOne(fetch = FetchType.LAZY)
     @JoinColumn(name = "id_cotizacion")
@@ -29,31 +29,31 @@ public class ItemCotizacion {
     private ItemLista itemLista;
 
     @Column(name = "cantidad_cotizada", precision = 14, scale = 4)
-    private BigDecimal cantidad_cotizada;
+    private BigDecimal cantidadCotizada;
 
     @Column(name = "precio_unitario", precision = 14, scale = 2)
-    private BigDecimal precio_unitario;
+    private BigDecimal precioUnitario;
 
     @Column(name = "subtotal_item", precision = 14, scale = 2)
-    private BigDecimal subtotal_item;
+    private BigDecimal subtotalItem;
 
     public ItemCotizacion() {
     }
 
-public ItemCotizacion(CotizacionProveedor cotizacion, ItemLista itemLista, BigDecimal cantidad_cotizada, BigDecimal precio_unitario, BigDecimal subtotal_item) {
+public ItemCotizacion(CotizacionProveedor cotizacion, ItemLista itemLista, BigDecimal cantidadCotizada, BigDecimal precioUnitario, BigDecimal subtotalItem) {
         this.cotizacion = cotizacion;
         this.itemLista = itemLista;
-        this.cantidad_cotizada = cantidad_cotizada;
-        this.precio_unitario = precio_unitario;
-        this.subtotal_item = subtotal_item;
+        this.cantidadCotizada = cantidadCotizada;
+        this.precioUnitario = precioUnitario;
+        this.subtotalItem = subtotalItem;
     }
 
-    public Long getId_item_cotizacion() {
-        return id_item_cotizacion;
+    public Long getIdItemCotizacion() {
+        return idItemCotizacion;
     }
 
-    public void setId_item_cotizacion(Long id_item_cotizacion) {
-        this.id_item_cotizacion = id_item_cotizacion;
+    public void setIdItemCotizacion(Long idItemCotizacion) {
+        this.idItemCotizacion = idItemCotizacion;
     }
 
     public CotizacionProveedor getCotizacion() {
@@ -72,28 +72,28 @@ public ItemCotizacion(CotizacionProveedor cotizacion, ItemLista itemLista, BigDe
         this.itemLista = itemLista;
     }
 
-    public BigDecimal getCantidad_cotizada() {
-        return cantidad_cotizada;
+    public BigDecimal getCantidadCotizada() {
+        return cantidadCotizada;
     }
 
-    public void setCantidad_cotizada(BigDecimal cantidad_cotizada) {
-        this.cantidad_cotizada = cantidad_cotizada;
+    public void setCantidadCotizada(BigDecimal cantidadCotizada) {
+        this.cantidadCotizada = cantidadCotizada;
     }
 
-    public BigDecimal getPrecio_unitario() {
-        return precio_unitario;
+    public BigDecimal getPrecioUnitario() {
+        return precioUnitario;
     }
 
-    public void setPrecio_unitario(BigDecimal precio_unitario) {
-        this.precio_unitario = precio_unitario;
+    public void setPrecioUnitario(BigDecimal precioUnitario) {
+        this.precioUnitario = precioUnitario;
     }
 
-    public BigDecimal getSubtotal_item() {
-        return subtotal_item;
+    public BigDecimal getSubtotalItem() {
+        return subtotalItem;
     }
 
-    public void setSubtotal_item(BigDecimal subtotal_item) {
-        this.subtotal_item = subtotal_item;
+    public void setSubtotalItem(BigDecimal subtotalItem) {
+        this.subtotalItem = subtotalItem;
     }
 
 }

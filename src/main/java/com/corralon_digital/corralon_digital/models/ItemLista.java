@@ -18,7 +18,7 @@ public class ItemLista {
     @Id
     @GeneratedValue(strategy = GenerationType.IDENTITY)
     @Column(name = "id_item_lista")
-    private Long id_item_lista;
+    private Long idItemLista;
 
     @ManyToOne(fetch = FetchType.LAZY)
     @JoinColumn(name = "id_lista")
@@ -44,12 +44,12 @@ public ItemLista(ListaMateriales lista, Producto producto, BigDecimal cantidad, 
         this.observaciones = observaciones;
     }
 
-    public Long getId_item_lista() {
-        return id_item_lista;
+    public Long getIdItemLista() {
+        return idItemLista;
     }
 
-    public void setId_item_lista(Long id_item_lista) {
-        this.id_item_lista = id_item_lista;
+    public void setIdItemLista(Long idItemLista) {
+        this.idItemLista = idItemLista;
     }
 
     public ListaMateriales getLista() {

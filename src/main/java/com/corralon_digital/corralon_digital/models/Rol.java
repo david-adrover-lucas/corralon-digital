@@ -14,7 +14,7 @@ public class Rol {
     @Id
     @GeneratedValue(strategy = GenerationType.IDENTITY)
     @Column(name = "id_rol")
-    private Long id_rol;
+    private Long idRol;
 
     @Column(name = "nombre")
     private String nombre;
@@ -27,12 +27,12 @@ public class Rol {
         this.nombre = nombre;
     }
 
-    public Long getId_rol() {
-        return id_rol;
+    public Long getIdRol() {
+        return idRol;
     }
 
-    public void setId_rol(Long id_rol) {
-        this.id_rol = id_rol;
+    public void setIdRol(Long idRol) {
+        this.idRol = idRol;
     }
 
     public String getNombre() {

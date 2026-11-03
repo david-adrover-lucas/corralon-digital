@@ -13,6 +13,6 @@ public interface ListaMaterialesRepository extends JpaRepository<ListaMateriales
 List<ListaMateriales> findByNombre (String nombre);
 List<ListaMateriales> findByOrigen (String origen);
 List<ListaMateriales> findByFechaCreacion (LocalDateTime fechaCreacion);
-List<ListaMateriales> findByFechaCreacion (LocalDateTime desde, LocalDateTime hasta);
+List<ListaMateriales> findByFechaCreacionBetween (LocalDateTime desde, LocalDateTime hasta);
 
 }

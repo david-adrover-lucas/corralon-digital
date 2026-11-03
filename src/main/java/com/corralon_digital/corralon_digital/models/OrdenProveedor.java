@@ -18,7 +18,7 @@ public class OrdenProveedor {
     @Id
     @GeneratedValue(strategy = GenerationType.IDENTITY)
     @Column(name = "id_orden")
-    private Long id_orden;
+    private Long idOrden;
 
     @ManyToOne(fetch = FetchType.LAZY)
     @JoinColumn(name = "id_pedido")
@@ -49,12 +49,12 @@ public class OrdenProveedor {
         this.total = total;
     }
 
-    public Long getId_orden() {
-        return id_orden;
+    public Long getIdOrden() {
+        return idOrden;
     }
 
-    public void setId_orden(Long id_orden) {
-        this.id_orden = id_orden;
+    public void setIdOrden(Long idOrden) {
+        this.idOrden = idOrden;
     }
 
     public Pedido getPedido() {

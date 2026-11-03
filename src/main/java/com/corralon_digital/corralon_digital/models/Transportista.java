@@ -16,7 +16,7 @@ public class Transportista {
     @Id
     @GeneratedValue(strategy = GenerationType.IDENTITY)
     @Column(name = "id_transportista")
-    private Long id_transportista;
+    private Long idTransportista;
 
     @ManyToOne(fetch = FetchType.LAZY)
     @JoinColumn(name = "id_empresa_proveedor")
@@ -45,12 +45,12 @@ public Transportista(Empresa empresaProveedor, String nombre, String tipo, Strin
         this.cuit = cuit;
     }
 
-    public Long getId_transportista() {
-        return id_transportista;
+    public Long getIdTransportista() {
+        return idTransportista;
     }
 
-    public void setId_transportista(Long id_transportista) {
-        this.id_transportista = id_transportista;
+    public void setIdTransportista(Long idTransportista) {
+        this.idTransportista = idTransportista;
     }
 
     public Empresa getEmpresaProveedor() {

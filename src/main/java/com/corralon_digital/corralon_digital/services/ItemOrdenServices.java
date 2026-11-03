@@ -26,7 +26,7 @@ public class ItemOrdenServices {
         itemExistente.setOrden(itemLimpio.getOrden());
         itemExistente.setProducto(itemLimpio.getProducto());
         itemExistente.setCantidad(itemLimpio.getCantidad());
-        itemExistente.setPrecio_unitario(itemLimpio.getPrecio_unitario());
+        itemExistente.setPrecioUnitario(itemLimpio.getPrecioUnitario());
         itemExistente.setSubtotal(itemLimpio.getSubtotal());
         itemOrdenRepository.save(itemExistente);
     }
@@ -53,9 +53,9 @@ public class ItemOrdenServices {
         }
                 itemLimpio.setProducto(itemOrden.getProducto());
         itemLimpio.setCantidad(validarPositivo(itemOrden.getCantidad(), "Cantidad"));
-        itemLimpio.setPrecio_unitario(validarMonto(itemOrden.getPrecio_unitario(), "Precio unitario"));
+        itemLimpio.setPrecioUnitario(validarMonto(itemOrden.getPrecioUnitario(), "Precio unitario"));
         if (itemOrden.getSubtotal() == null) {
-            itemLimpio.setSubtotal(itemLimpio.getCantidad().multiply(itemLimpio.getPrecio_unitario()));
+            itemLimpio.setSubtotal(itemLimpio.getCantidad().multiply(itemLimpio.getPrecioUnitario()));
         } else {
             itemLimpio.setSubtotal(validarMonto(itemOrden.getSubtotal(), "Subtotal"));
         }

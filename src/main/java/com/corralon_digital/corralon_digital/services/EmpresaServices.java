@@ -27,7 +27,7 @@ public class EmpresaServices {
     public void editarEmpresa(Long id, String nombre) {
         Empresa empresa = empresaRepository.findById(id)
                 .orElseThrow(() -> new RuntimeException("Empresa no encontrada con el ID: " + id));
-        empresa.setRazon_social(validarString(nombre, "Razón Social"));
+        empresa.setRazonSocial(validarString(nombre, "Razón Social"));
         empresaRepository.save(empresa);
     }
 
@@ -44,7 +44,7 @@ public class EmpresaServices {
     // Métodos personalizados
     public List<Empresa> listarRazonSocial(String razonSocial) {
         String razonSocialLimpia = validarString(razonSocial, "Razón Social");
-        return empresaRepository.findByRazon_social(razonSocialLimpia);
+        return empresaRepository.findByRazonSocial(razonSocialLimpia);
     }
 
     public List<Empresa> listarCuit(String cuit) {
@@ -56,21 +56,21 @@ public class EmpresaServices {
         if (condicionIva == null) {
             throw new RuntimeException("Ingrese condición IVA");
         }
-        return empresaRepository.findByCondicion_iva(condicionIva);
+        return empresaRepository.findByCondicionIva(condicionIva);
     }
 
     public List<Empresa> listarTipoEmpresa(TipoEmpresa tipoEmpresa) {
         if (tipoEmpresa == null) {
             throw new RuntimeException("Ingrese tipo de empresa");
         }
-        return empresaRepository.findByTipo_empresa(tipoEmpresa);
+        return empresaRepository.findByTipoEmpresa(tipoEmpresa);
     }
 
     public List<Empresa> listarEstadoAprobacion(EstadoAprobacion estadoAprobacion) {
         if (estadoAprobacion == null) {
             throw new RuntimeException("Ingrese estado de aprobación");
         }
-        return empresaRepository.findByEstado_aprobacion(estadoAprobacion);
+        return empresaRepository.findByEstadoAprobacion(estadoAprobacion);
     }
 
     // Métodos privados
@@ -85,26 +85,26 @@ public class EmpresaServices {
             throw new RuntimeException("Ingrese usuario");
         }
         empresaLimpia.setUsuario(empresa.getUsuario());
-        empresaLimpia.setRazon_social(validarString(empresa.getRazon_social(), "Razón Social"));
+        empresaLimpia.setRazonSocial(validarString(empresa.getRazonSocial(), "Razón Social"));
         empresaLimpia.setCuit(validarCuit(empresa.getCuit()));
 
-        if (empresa.getCondicion_iva() == null) {
+        if (empresa.getCondicionIva() == null) {
             throw new RuntimeException("Ingrese condición IVA");
         }
-        empresaLimpia.setCondicion_iva(empresa.getCondicion_iva());
-        empresaLimpia.setDireccion_fiscal(validarString(empresa.getDireccion_fiscal(), "Dirección fiscal"));
-        empresaLimpia.setDireccion_comercial(validarString(empresa.getDireccion_comercial(), "Dirección comercial"));
-        empresaLimpia.setRepresentante_legal(validarString(empresa.getRepresentante_legal(), "Representante legal"));
+        empresaLimpia.setCondicionIva(empresa.getCondicionIva());
+        empresaLimpia.setDireccionFiscal(validarString(empresa.getDireccionFiscal(), "Dirección fiscal"));
+        empresaLimpia.setDireccionComercial(validarString(empresa.getDireccionComercial(), "Dirección comercial"));
+        empresaLimpia.setRepresentanteLegal(validarString(empresa.getRepresentanteLegal(), "Representante legal"));
 
-        if (empresa.getTipo_empresa() == null) {
+        if (empresa.getTipoEmpresa() == null) {
             throw new RuntimeException("Ingrese tipo de empresa");
         }
-        empresaLimpia.setTipo_empresa(empresa.getTipo_empresa());
+        empresaLimpia.setTipoEmpresa(empresa.getTipoEmpresa());
 
-        if (empresa.getEstado_aprobacion() == null) {
-            empresaLimpia.setEstado_aprobacion(EstadoAprobacion.PENDIENTE);
+        if (empresa.getEstadoAprobacion() == null) {
+            empresaLimpia.setEstadoAprobacion(EstadoAprobacion.PENDIENTE);
         } else {
-            empresaLimpia.setEstado_aprobacion(empresa.getEstado_aprobacion());
+            empresaLimpia.setEstadoAprobacion(empresa.getEstadoAprobacion());
         }
 
         empresaLimpia.setAdminAprobador(empresa.getAdminAprobador());

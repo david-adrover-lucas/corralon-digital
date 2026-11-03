@@ -19,8 +19,8 @@ public class OfertaProveedorServices {
 // CRUD
     public void guardarOferta(OfertaProveedor oferta) {
         OfertaProveedor ofertaLimpia = validarOferta(oferta);
-        if (ofertaLimpia.getStock_actualizado_en() == null) {
-            ofertaLimpia.setStock_actualizado_en(LocalDateTime.now());
+        if (ofertaLimpia.getStockActualizadoEn() == null) {
+            ofertaLimpia.setStockActualizadoEn(LocalDateTime.now());
         }
         ofertaProveedorRepository.save(ofertaLimpia);
     }
@@ -32,7 +32,7 @@ public class OfertaProveedorServices {
         ofertaExistente.setProducto(ofertaLimpia.getProducto());
         ofertaExistente.setPrecio(ofertaLimpia.getPrecio());
         ofertaExistente.setStock(ofertaLimpia.getStock());
-        ofertaExistente.setStock_actualizado_en(LocalDateTime.now());
+        ofertaExistente.setStockActualizadoEn(LocalDateTime.now());
         ofertaExistente.setActivo(ofertaLimpia.getActivo());
         ofertaProveedorRepository.save(ofertaExistente);
     }
@@ -55,7 +55,7 @@ public class OfertaProveedorServices {
         if (stockActualizadoEn == null) {
             throw new RuntimeException("Ingrese fecha de actualización de stock");
         }
-        return ofertaProveedorRepository.findByStock_actualizado_en(stockActualizadoEn);
+        return ofertaProveedorRepository.findByStockActualizadoEn(stockActualizadoEn);
     }
     public List<OfertaProveedor> listarActivo(Boolean activo) {
         if (activo == null) {
@@ -70,7 +70,7 @@ public class OfertaProveedorServices {
         if (hasta.compareTo(desde) < 0) {
             throw new RuntimeException("Rango de precios inválido");
         }
-        return ofertaProveedorRepository.findByRangoPrecio(desde, hasta);
+        return ofertaProveedorRepository.findByPrecioBetween(desde, hasta);
     }
 // Métodos privados
     private OfertaProveedor validarOferta(OfertaProveedor oferta) {
@@ -88,7 +88,7 @@ public class OfertaProveedorServices {
         ofertaLimpia.setProducto(oferta.getProducto());
         ofertaLimpia.setPrecio(validarMonto(oferta.getPrecio(), "Precio"));
         ofertaLimpia.setStock(validarMonto(oferta.getStock(), "Stock"));
-        ofertaLimpia.setStock_actualizado_en(oferta.getStock_actualizado_en());
+        ofertaLimpia.setStockActualizadoEn(oferta.getStockActualizadoEn());
         ofertaLimpia.setActivo(oferta.getActivo() == null ? Boolean.TRUE : oferta.getActivo());
         return ofertaLimpia;
     }

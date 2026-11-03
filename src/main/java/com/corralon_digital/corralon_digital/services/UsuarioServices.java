@@ -18,8 +18,8 @@ public class UsuarioServices {
 // CRUD
     public void guardarUsuario(Usuario usuario) {
         Usuario usuarioLimpio = validarUsuario(usuario);
-        if (usuarioLimpio.getFecha_registro() == null) {
-            usuarioLimpio.setFecha_registro(LocalDateTime.now());
+        if (usuarioLimpio.getFechaRegistro() == null) {
+            usuarioLimpio.setFechaRegistro(LocalDateTime.now());
         }
         usuarioRepository.save(usuarioLimpio);
     }
@@ -27,9 +27,9 @@ public class UsuarioServices {
         Usuario usuarioExistente = usuarioRepository.findById(id)
                 .orElseThrow(() -> new RuntimeException("Usuario no encontrado con el ID: " + id));
         Usuario usuarioLimpio = validarUsuario(usuario);
-        usuarioExistente.setNombre_completo(usuarioLimpio.getNombre_completo());
+        usuarioExistente.setNombreCompleto(usuarioLimpio.getNombreCompleto());
         usuarioExistente.setEmail(usuarioLimpio.getEmail());
-        usuarioExistente.setPassword_hash(usuarioLimpio.getPassword_hash());
+        usuarioExistente.setPasswordHash(usuarioLimpio.getPasswordHash());
         usuarioExistente.setDni(usuarioLimpio.getDni());
         usuarioExistente.setDireccion(usuarioLimpio.getDireccion());
         usuarioExistente.setTelefono(usuarioLimpio.getTelefono());
@@ -47,7 +47,7 @@ public class UsuarioServices {
     }
         // Métodos personalizados
     public List<Usuario> listarNombreCompleto(String nombre) {
-        return usuarioRepository.findByNombre_completo(validarString(nombre, "Nombre completo"));
+        return usuarioRepository.findByNombreCompleto(validarString(nombre, "Nombre completo"));
     }
     public List<Usuario> listarEmail(String email) {
         return usuarioRepository.findByEmail(validarEmail(email));
@@ -68,7 +68,7 @@ public class UsuarioServices {
         if (fechaRegistro == null) {
             throw new RuntimeException("Ingrese fecha de registro");
         }
-        return usuarioRepository.findByFecha_registro(fechaRegistro);
+        return usuarioRepository.findByFechaRegistro(fechaRegistro);
         }
 // Métodos privados
     private Usuario validarUsuario(Usuario usuario) {
@@ -76,9 +76,9 @@ public class UsuarioServices {
             throw new RuntimeException("Usuario inexistente");
         }
         Usuario usuarioLimpio = new Usuario();
-        usuarioLimpio.setNombre_completo(validarString(usuario.getNombre_completo(), "Nombre completo"));
+        usuarioLimpio.setNombreCompleto(validarString(usuario.getNombreCompleto(), "Nombre completo"));
         usuarioLimpio.setEmail(validarEmail(usuario.getEmail()));
-        usuarioLimpio.setPassword_hash(validarString(usuario.getPassword_hash(), "Contraseña"));
+        usuarioLimpio.setPasswordHash(validarString(usuario.getPasswordHash(), "Contraseña"));
         usuarioLimpio.setDni(validarDni(usuario.getDni()));
         usuarioLimpio.setDireccion(validarString(usuario.getDireccion(), "Dirección"));
         usuarioLimpio.setTelefono(validarString(usuario.getTelefono(), "Teléfono"));
@@ -91,7 +91,7 @@ public class UsuarioServices {
         } else {
             usuarioLimpio.setEstado(usuario.getEstado().strip().toLowerCase());
         }
-        usuarioLimpio.setFecha_registro(usuario.getFecha_registro());
+        usuarioLimpio.setFechaRegistro(usuario.getFechaRegistro());
         return usuarioLimpio;
     }
     private String validarString(String valor, String campo) {

@@ -18,7 +18,7 @@ public class SolicitudCotizacion {
     @Id
     @GeneratedValue(strategy = GenerationType.IDENTITY)
     @Column(name = "id_solicitud")
-    private Long id_solicitud;
+    private Long idSolicitud;
 
     @ManyToOne(fetch = FetchType.LAZY)
     @JoinColumn(name = "id_lista")
@@ -29,23 +29,23 @@ public class SolicitudCotizacion {
     private Usuario usuarioComprador;
 
     @Column(name = "fecha_solicitud")
-    private LocalDateTime fecha_solicitud;
+    private LocalDateTime fechaSolicitud;
 
     public SolicitudCotizacion() {
     }
 
-    public SolicitudCotizacion(ListaMateriales lista, Usuario usuarioComprador, LocalDateTime fecha_solicitud) {
+    public SolicitudCotizacion(ListaMateriales lista, Usuario usuarioComprador, LocalDateTime fechaSolicitud) {
         this.lista = lista;
         this.usuarioComprador = usuarioComprador;
-        this.fecha_solicitud = fecha_solicitud;
+        this.fechaSolicitud = fechaSolicitud;
     }
 
-    public Long getId_solicitud() {
-        return id_solicitud;
+    public Long getIdSolicitud() {
+        return idSolicitud;
     }
 
-    public void setId_solicitud(Long id_solicitud) {
-        this.id_solicitud = id_solicitud;
+    public void setIdSolicitud(Long idSolicitud) {
+        this.idSolicitud = idSolicitud;
     }
 
     public ListaMateriales getLista() {
@@ -64,12 +64,12 @@ public class SolicitudCotizacion {
         this.usuarioComprador = usuarioComprador;
     }
 
-    public LocalDateTime getFecha_solicitud() {
-        return fecha_solicitud;
+    public LocalDateTime getFechaSolicitud() {
+        return fechaSolicitud;
     }
 
-    public void setFecha_solicitud(LocalDateTime fecha_solicitud) {
-        this.fecha_solicitud = fecha_solicitud;
+    public void setFechaSolicitud(LocalDateTime fechaSolicitud) {
+        this.fechaSolicitud = fechaSolicitud;
     }
 
 }

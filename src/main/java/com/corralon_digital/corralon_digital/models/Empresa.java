@@ -19,38 +19,38 @@ public class Empresa {
     @Id
     @GeneratedValue(strategy = GenerationType.IDENTITY)
     @Column(name = "id_empresa")
-    private Long id_empresa;
+    private Long idEmpresa;
 
     @OneToOne(fetch = FetchType.LAZY)
     @JoinColumn(name = "id_usuario", unique = true)
     private Usuario usuario;
 
     @Column(name = "razon_social")
-    private String razon_social;
+    private String razonSocial;
 
     @Column(name = "cuit")
     private String cuit;
 
     @Enumerated(EnumType.STRING)
     @Column(name = "condicion_iva")
-    private CondicionIVA condicion_iva;
+    private CondicionIVA condicionIva;
 
     @Column(name = "direccion_fiscal")
-    private String direccion_fiscal;
+    private String direccionFiscal;
 
     @Column(name = "direccion_comercial")
-    private String direccion_comercial;
+    private String direccionComercial;
 
     @Column(name = "representante_legal")
-    private String representante_legal;
+    private String representanteLegal;
 
     @Enumerated(EnumType.STRING)
     @Column(name = "tipo_empresa")
-    private TipoEmpresa tipo_empresa;
+    private TipoEmpresa tipoEmpresa;
 
     @Enumerated(EnumType.STRING)
     @Column(name = "estado_aprobacion")
-    private EstadoAprobacion estado_aprobacion;
+    private EstadoAprobacion estadoAprobacion;
 
     @ManyToOne(fetch = FetchType.LAZY)
     @JoinColumn(name = "id_admin_aprobador")
@@ -59,25 +59,25 @@ public class Empresa {
     public Empresa() {
     }
 
-    public Empresa(Usuario usuario, String razon_social, String cuit, CondicionIVA condicion_iva, String direccion_fiscal, String direccion_comercial, String representante_legal, TipoEmpresa tipo_empresa, EstadoAprobacion estado_aprobacion, Usuario adminAprobador) {
+    public Empresa(Usuario usuario, String razonSocial, String cuit, CondicionIVA condicionIva, String direccionFiscal, String direccionComercial, String representanteLegal, TipoEmpresa tipoEmpresa, EstadoAprobacion estadoAprobacion, Usuario adminAprobador) {
         this.usuario = usuario;
-        this.razon_social = razon_social;
+        this.razonSocial = razonSocial;
         this.cuit = cuit;
-        this.condicion_iva = condicion_iva;
-        this.direccion_fiscal = direccion_fiscal;
-        this.direccion_comercial = direccion_comercial;
-        this.representante_legal = representante_legal;
-        this.tipo_empresa = tipo_empresa;
-        this.estado_aprobacion = estado_aprobacion;
+        this.condicionIva = condicionIva;
+        this.direccionFiscal = direccionFiscal;
+        this.direccionComercial = direccionComercial;
+        this.representanteLegal = representanteLegal;
+        this.tipoEmpresa = tipoEmpresa;
+        this.estadoAprobacion = estadoAprobacion;
         this.adminAprobador = adminAprobador;
     }
 
-    public Long getId_empresa() {
-        return id_empresa;
+    public Long getIdEmpresa() {
+        return idEmpresa;
     }
 
-    public void setId_empresa(Long id_empresa) {
-        this.id_empresa = id_empresa;
+    public void setIdEmpresa(Long idEmpresa) {
+        this.idEmpresa = idEmpresa;
     }
 
     public Usuario getUsuario() {
@@ -88,12 +88,12 @@ public class Empresa {
         this.usuario = usuario;
     }
 
-    public String getRazon_social() {
-        return razon_social;
+    public String getRazonSocial() {
+        return razonSocial;
     }
 
-    public void setRazon_social(String razon_social) {
-        this.razon_social = razon_social;
+    public void setRazonSocial(String razonSocial) {
+        this.razonSocial = razonSocial;
     }
 
     public String getCuit() {
@@ -104,52 +104,52 @@ public class Empresa {
         this.cuit = cuit;
     }
 
-    public CondicionIVA getCondicion_iva() {
-        return condicion_iva;
+    public CondicionIVA getCondicionIva() {
+        return condicionIva;
     }
 
-    public void setCondicion_iva(CondicionIVA condicion_iva) {
-        this.condicion_iva = condicion_iva;
+    public void setCondicionIva(CondicionIVA condicionIva) {
+        this.condicionIva = condicionIva;
     }
 
-    public String getDireccion_fiscal() {
-        return direccion_fiscal;
+    public String getDireccionFiscal() {
+        return direccionFiscal;
     }
 
-    public void setDireccion_fiscal(String direccion_fiscal) {
-        this.direccion_fiscal = direccion_fiscal;
+    public void setDireccionFiscal(String direccionFiscal) {
+        this.direccionFiscal = direccionFiscal;
     }
 
-    public String getDireccion_comercial() {
-        return direccion_comercial;
+    public String getDireccionComercial() {
+        return direccionComercial;
     }
 
-    public void setDireccion_comercial(String direccion_comercial) {
-        this.direccion_comercial = direccion_comercial;
+    public void setDireccionComercial(String direccionComercial) {
+        this.direccionComercial = direccionComercial;
     }
 
-    public String getRepresentante_legal() {
-        return representante_legal;
+    public String getRepresentanteLegal() {
+        return representanteLegal;
     }
 
-    public void setRepresentante_legal(String representante_legal) {
-        this.representante_legal = representante_legal;
+    public void setRepresentanteLegal(String representanteLegal) {
+        this.representanteLegal = representanteLegal;
     }
 
-    public TipoEmpresa getTipo_empresa() {
-        return tipo_empresa;
+    public TipoEmpresa getTipoEmpresa() {
+        return tipoEmpresa;
     }
 
-    public void setTipo_empresa(TipoEmpresa tipo_empresa) {
-        this.tipo_empresa = tipo_empresa;
+    public void setTipoEmpresa(TipoEmpresa tipoEmpresa) {
+        this.tipoEmpresa = tipoEmpresa;
     }
 
-    public EstadoAprobacion getEstado_aprobacion() {
-        return estado_aprobacion;
+    public EstadoAprobacion getEstadoAprobacion() {
+        return estadoAprobacion;
     }
 
-    public void setEstado_aprobacion(EstadoAprobacion estado_aprobacion) {
-        this.estado_aprobacion = estado_aprobacion;
+    public void setEstadoAprobacion(EstadoAprobacion estadoAprobacion) {
+        this.estadoAprobacion = estadoAprobacion;
     }
 
     public Usuario getAdminAprobador() {

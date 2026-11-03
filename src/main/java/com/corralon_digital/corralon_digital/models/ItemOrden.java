@@ -18,7 +18,7 @@ public class ItemOrden {
     @Id
     @GeneratedValue(strategy = GenerationType.IDENTITY)
     @Column(name = "id_item_orden")
-    private Long id_item_orden;
+    private Long idItemOrden;
 
     @ManyToOne(fetch = FetchType.LAZY)
     @JoinColumn(name = "id_orden")
@@ -32,7 +32,7 @@ public class ItemOrden {
     private BigDecimal cantidad;
 
     @Column(name = "precio_unitario", precision = 14, scale = 2)
-    private BigDecimal precio_unitario;
+    private BigDecimal precioUnitario;
 
     @Column(name = "subtotal", precision = 14, scale = 2)
     private BigDecimal subtotal;
@@ -40,20 +40,20 @@ public class ItemOrden {
     public ItemOrden() {
     }
 
-    public ItemOrden(OrdenProveedor orden, Producto producto, BigDecimal cantidad, BigDecimal precio_unitario, BigDecimal subtotal) {
+    public ItemOrden(OrdenProveedor orden, Producto producto, BigDecimal cantidad, BigDecimal precioUnitario, BigDecimal subtotal) {
         this.orden = orden;
         this.producto = producto;
         this.cantidad = cantidad;
-        this.precio_unitario = precio_unitario;
+        this.precioUnitario = precioUnitario;
         this.subtotal = subtotal;
     }
 
-    public Long getId_item_orden() {
-        return id_item_orden;
+    public Long getIdItemOrden() {
+        return idItemOrden;
     }
 
-    public void setId_item_orden(Long id_item_orden) {
-        this.id_item_orden = id_item_orden;
+    public void setIdItemOrden(Long idItemOrden) {
+        this.idItemOrden = idItemOrden;
     }
 
     public OrdenProveedor getOrden() {
@@ -80,12 +80,12 @@ public class ItemOrden {
         this.cantidad = cantidad;
     }
 
-    public BigDecimal getPrecio_unitario() {
-        return precio_unitario;
+    public BigDecimal getPrecioUnitario() {
+        return precioUnitario;
     }
 
-    public void setPrecio_unitario(BigDecimal precio_unitario) {
-        this.precio_unitario = precio_unitario;
+    public void setPrecioUnitario(BigDecimal precioUnitario) {
+        this.precioUnitario = precioUnitario;
     }
 
     public BigDecimal getSubtotal() {

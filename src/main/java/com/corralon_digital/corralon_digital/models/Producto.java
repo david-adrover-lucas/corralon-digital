@@ -16,7 +16,7 @@ public class Producto {
     @Id
     @GeneratedValue(strategy = GenerationType.IDENTITY)
     @Column(name = "id_producto")
-    private Long id_producto;
+    private Long idProducto;
 
     @Column(name = "nombre")
     private String nombre;
@@ -46,12 +46,12 @@ public class Producto {
         this.unidad = unidad;
     }
 
-    public Long getId_producto() {
-        return id_producto;
+    public Long getIdProducto() {
+        return idProducto;
     }
 
-    public void setId_producto(Long id_producto) {
-        this.id_producto = id_producto;
+    public void setIdProducto(Long idProducto) {
+        this.idProducto = idProducto;
     }
 
     public String getNombre() {

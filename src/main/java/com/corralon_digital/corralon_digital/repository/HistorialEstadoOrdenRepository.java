@@ -12,5 +12,5 @@ import org.springframework.stereotype.Repository;
 public interface HistorialEstadoOrdenRepository extends JpaRepository<HistorialEstadoOrden, Long> {
 List<HistorialEstadoOrden> findByEstado (String estado);
 List<HistorialEstadoOrden> findByFechaHora (LocalDateTime fechaHora);
-List<HistorialEstadoOrden> findByFechaHora (LocalDateTime desde, LocalDateTime hasta);
+List<HistorialEstadoOrden> findByFechaHoraBetween (LocalDateTime desde, LocalDateTime hasta);
 }

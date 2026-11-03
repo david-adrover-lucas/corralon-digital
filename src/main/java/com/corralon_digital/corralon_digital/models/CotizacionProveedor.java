@@ -19,7 +19,7 @@ public class CotizacionProveedor {
     @Id
     @GeneratedValue(strategy = GenerationType.IDENTITY)
     @Column(name = "id_cotizacion")
-    private Long id_cotizacion;
+    private Long idCotizacion;
 
     @ManyToOne(fetch = FetchType.LAZY)
     @JoinColumn(name = "id_solicitud")
@@ -34,16 +34,16 @@ public class CotizacionProveedor {
     private Beneficio beneficio;
 
     @Column(name = "horas_validez")
-    private Integer horas_validez;
+    private Integer horasValidez;
 
     @Column(name = "fecha_expiracion")
-    private LocalDateTime fecha_expiracion;
+    private LocalDateTime fechaExpiracion;
 
     @Column(name = "subtotal", precision = 14, scale = 2)
     private BigDecimal subtotal;
 
     @Column(name = "monto_descuento", precision = 14, scale = 2)
-    private BigDecimal monto_descuento;
+    private BigDecimal montoDescuento;
 
     @Column(name = "total", precision = 14, scale = 2)
     private BigDecimal total;
@@ -54,24 +54,24 @@ public class CotizacionProveedor {
     public CotizacionProveedor() {
     }
 
-public CotizacionProveedor(SolicitudCotizacion solicitud, Empresa empresaProveedor, Beneficio beneficio, Integer horas_validez, LocalDateTime fecha_expiracion, BigDecimal subtotal, BigDecimal monto_descuento, BigDecimal total, String estado) {
+public CotizacionProveedor(SolicitudCotizacion solicitud, Empresa empresaProveedor, Beneficio beneficio, Integer horasValidez, LocalDateTime fechaExpiracion, BigDecimal subtotal, BigDecimal montoDescuento, BigDecimal total, String estado) {
         this.solicitud = solicitud;
         this.empresaProveedor = empresaProveedor;
         this.beneficio = beneficio;
-        this.horas_validez = horas_validez;
-        this.fecha_expiracion = fecha_expiracion;
+        this.horasValidez = horasValidez;
+        this.fechaExpiracion = fechaExpiracion;
         this.subtotal = subtotal;
-        this.monto_descuento = monto_descuento;
+        this.montoDescuento = montoDescuento;
         this.total = total;
         this.estado = estado;
     }
 
-    public Long getId_cotizacion() {
-        return id_cotizacion;
+    public Long getIdCotizacion() {
+        return idCotizacion;
     }
 
-    public void setId_cotizacion(Long id_cotizacion) {
-        this.id_cotizacion = id_cotizacion;
+    public void setIdCotizacion(Long idCotizacion) {
+        this.idCotizacion = idCotizacion;
     }
 
     public SolicitudCotizacion getSolicitud() {
@@ -98,20 +98,20 @@ public CotizacionProveedor(SolicitudCotizacion solicitud, Empresa empresaProveed
         this.beneficio = beneficio;
     }
 
-    public Integer getHoras_validez() {
-        return horas_validez;
+    public Integer getHorasValidez() {
+        return horasValidez;
     }
 
-    public void setHoras_validez(Integer horas_validez) {
-        this.horas_validez = horas_validez;
+    public void setHorasValidez(Integer horasValidez) {
+        this.horasValidez = horasValidez;
     }
 
-    public LocalDateTime getFecha_expiracion() {
-        return fecha_expiracion;
+    public LocalDateTime getFechaExpiracion() {
+        return fechaExpiracion;
     }
 
-    public void setFecha_expiracion(LocalDateTime fecha_expiracion) {
-        this.fecha_expiracion = fecha_expiracion;
+    public void setFechaExpiracion(LocalDateTime fechaExpiracion) {
+        this.fechaExpiracion = fechaExpiracion;
     }
 
     public BigDecimal getSubtotal() {
@@ -122,12 +122,12 @@ public CotizacionProveedor(SolicitudCotizacion solicitud, Empresa empresaProveed
         this.subtotal = subtotal;
     }
 
-    public BigDecimal getMonto_descuento() {
-        return monto_descuento;
+    public BigDecimal getMontoDescuento() {
+        return montoDescuento;
     }
 
-    public void setMonto_descuento(BigDecimal monto_descuento) {
-        this.monto_descuento = monto_descuento;
+    public void setMontoDescuento(BigDecimal montoDescuento) {
+        this.montoDescuento = montoDescuento;
     }
 
     public BigDecimal getTotal() {

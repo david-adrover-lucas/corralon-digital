@@ -18,7 +18,7 @@ public class ListaMateriales {
     @Id
     @GeneratedValue(strategy = GenerationType.IDENTITY)
     @Column(name = "id_lista")
-    private Long id_lista;
+    private Long idLista;
 
     @ManyToOne(fetch = FetchType.LAZY)
     @JoinColumn(name = "id_usuario_comprador")
@@ -31,24 +31,24 @@ public class ListaMateriales {
     private String origen;
 
     @Column(name = "fecha_creacion")
-    private LocalDateTime fecha_creacion;
+    private LocalDateTime fechaCreacion;
 
     public ListaMateriales() {
     }
 
-    public ListaMateriales(Usuario usuarioComprador, String nombre, String origen, LocalDateTime fecha_creacion) {
+    public ListaMateriales(Usuario usuarioComprador, String nombre, String origen, LocalDateTime fechaCreacion) {
         this.usuarioComprador = usuarioComprador;
         this.nombre = nombre;
         this.origen = origen;
-        this.fecha_creacion = fecha_creacion;
+        this.fechaCreacion = fechaCreacion;
     }
 
-    public Long getId_lista() {
-        return id_lista;
+    public Long getIdLista() {
+        return idLista;
     }
 
-    public void setId_lista(Long id_lista) {
-        this.id_lista = id_lista;
+    public void setIdLista(Long idLista) {
+        this.idLista = idLista;
     }
 
     public Usuario getUsuarioComprador() {
@@ -75,12 +75,12 @@ public class ListaMateriales {
         this.origen = origen;
     }
 
-    public LocalDateTime getFecha_creacion() {
-        return fecha_creacion;
+    public LocalDateTime getFechaCreacion() {
+        return fechaCreacion;
     }
 
-    public void setFecha_creacion(LocalDateTime fecha_creacion) {
-        this.fecha_creacion = fecha_creacion;
+    public void setFechaCreacion(LocalDateTime fechaCreacion) {
+        this.fechaCreacion = fechaCreacion;
     }
 
 }

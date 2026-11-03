@@ -18,33 +18,33 @@ public class Pedido {
     @Id
     @GeneratedValue(strategy = GenerationType.IDENTITY)
     @Column(name = "id_pedido")
-    private Long id_pedido;
+    private Long idPedido;
 
     @ManyToOne(fetch = FetchType.LAZY)
     @JoinColumn(name = "id_usuario_comprador")
     private Usuario usuarioComprador;
 
     @Column(name = "estado_general")
-    private String estado_general;
+    private String estadoGeneral;
 
     @Column(name = "total_general", precision = 14, scale = 2)
-    private BigDecimal total_general;
+    private BigDecimal totalGeneral;
 
     public Pedido() {
     }
 
-    public Pedido(Usuario usuarioComprador, String estado_general, BigDecimal total_general) {
+    public Pedido(Usuario usuarioComprador, String estadoGeneral, BigDecimal totalGeneral) {
         this.usuarioComprador = usuarioComprador;
-        this.estado_general = estado_general;
-        this.total_general = total_general;
+        this.estadoGeneral = estadoGeneral;
+        this.totalGeneral = totalGeneral;
     }
 
-    public Long getId_pedido() {
-        return id_pedido;
+    public Long getIdPedido() {
+        return idPedido;
     }
 
-    public void setId_pedido(Long id_pedido) {
-        this.id_pedido = id_pedido;
+    public void setIdPedido(Long idPedido) {
+        this.idPedido = idPedido;
     }
 
     public Usuario getUsuarioComprador() {
@@ -55,20 +55,20 @@ public class Pedido {
         this.usuarioComprador = usuarioComprador;
     }
 
-    public String getEstado_general() {
-        return estado_general;
+    public String getEstadoGeneral() {
+        return estadoGeneral;
     }
 
-    public void setEstado_general(String estado_general) {
-        this.estado_general = estado_general;
+    public void setEstadoGeneral(String estadoGeneral) {
+        this.estadoGeneral = estadoGeneral;
     }
 
-    public BigDecimal getTotal_general() {
-        return total_general;
+    public BigDecimal getTotalGeneral() {
+        return totalGeneral;
     }
 
-    public void setTotal_general(BigDecimal total_general) {
-        this.total_general = total_general;
+    public void setTotalGeneral(BigDecimal totalGeneral) {
+        this.totalGeneral = totalGeneral;
     }
 
 }

@@ -27,8 +27,8 @@ public class BeneficioServices {
         beneficioExistente.setTipo(beneficioLimpio.getTipo());
         beneficioExistente.setDescripcion(beneficioLimpio.getDescripcion());
         beneficioExistente.setValor(beneficioLimpio.getValor());
-        beneficioExistente.setEs_porcentaje(beneficioLimpio.getEs_porcentaje());
-        beneficioExistente.setCondicion_monto_minimo(beneficioLimpio.getCondicion_monto_minimo());
+        beneficioExistente.setEsPorcentaje(beneficioLimpio.getEsPorcentaje());
+        beneficioExistente.setCondicionMontoMinimo(beneficioLimpio.getCondicionMontoMinimo());
         beneficioRepository.save(beneficioExistente);
     }
     public void eliminarBeneficio(Long id) {
@@ -54,13 +54,13 @@ private Beneficio validarBeneficio(Beneficio beneficio) {
         beneficioLimpio.setTipo(validarString(beneficio.getTipo(), "Tipo"));
         beneficioLimpio.setDescripcion(validarOpcional(beneficio.getDescripcion()));
         beneficioLimpio.setValor(validarDecimal(beneficio.getValor(), "Valor"));
-        beneficioLimpio.setEs_porcentaje(beneficio.getEs_porcentaje() == null ? Boolean.FALSE : beneficio.getEs_porcentaje());
-        if (beneficio.getCondicion_monto_minimo() == null) {
-            beneficioLimpio.setCondicion_monto_minimo(BigDecimal.ZERO);
-        } else if (beneficio.getCondicion_monto_minimo().compareTo(BigDecimal.ZERO) < 0) {
+        beneficioLimpio.setEsPorcentaje(beneficio.getEsPorcentaje() == null ? Boolean.FALSE : beneficio.getEsPorcentaje());
+        if (beneficio.getCondicionMontoMinimo() == null) {
+            beneficioLimpio.setCondicionMontoMinimo(BigDecimal.ZERO);
+        } else if (beneficio.getCondicionMontoMinimo().compareTo(BigDecimal.ZERO) < 0) {
             throw new RuntimeException("Monto mínimo inválido");
         } else {
-            beneficioLimpio.setCondicion_monto_minimo(beneficio.getCondicion_monto_minimo());
+            beneficioLimpio.setCondicionMontoMinimo(beneficio.getCondicionMontoMinimo());
         }
         return beneficioLimpio;
     }
