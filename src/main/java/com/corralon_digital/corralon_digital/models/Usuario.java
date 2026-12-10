@@ -35,6 +35,9 @@ public class Usuario {
     @Column(name = "direccion")
     private String direccion;
 
+    @Column(name = "foto_perfil")
+    private String fotoPerfil;
+
     @Column(name = "telefono")
     private String telefono;
 
@@ -109,6 +112,14 @@ public Usuario(String nombreCompleto, String email, String passwordHash, String 
 
     public void setDireccion(String direccion) {
         this.direccion = direccion;
+    }
+
+    public String getFotoPerfil() {
+        return fotoPerfil;
+    }
+
+    public void setFotoPerfil(String fotoPerfil) {
+        this.fotoPerfil = fotoPerfil;
     }
 
     public String getTelefono() {

@@ -1,0 +1,45 @@
+.page { width: min(100% - 2rem, 82rem); margin-inline: auto; padding-block: clamp(2rem, 5vw, 4rem); }
+.heading h1 { margin: .45rem 0 0; color: var(--color-text); font-size: clamp(1.9rem, 4vw, 2.6rem); letter-spacing: -.04em; }
+.heading p { max-width: 52rem; margin-top: .55rem; color: var(--color-text-muted); line-height: 1.55; }
+.eyebrow { color: var(--color-accent); font-size: .72rem; font-weight: 850; letter-spacing: .12em; }
+.headingRow { display: flex; align-items: center; justify-content: space-between; gap: 1rem; }
+.primaryButton,.secondaryButton { min-height: 2.7rem; padding: .6rem 1rem; border: 0; border-radius: .55rem; background: var(--color-accent); color: white; cursor: pointer; font: inherit; font-weight: 750; }
+.secondaryButton { border: 1px solid var(--color-border); background: white; color: var(--color-text); }
+.primaryButton:disabled,.secondaryButton:disabled { cursor: wait; opacity: .55; }
+.workspace { display: grid; grid-template-columns: minmax(17rem, .78fr) minmax(0, 1.6fr); min-height: 38rem; margin-top: 1.5rem; overflow: hidden; border: 1px solid var(--color-border); border-radius: .9rem; background: var(--color-surface); box-shadow: 0 .7rem 2rem rgb(18 38 25 / 5%); }
+.inbox { display: flex; min-width: 0; flex-direction: column; border-right: 1px solid var(--color-border); }
+.inboxHeading { display: flex; align-items: center; justify-content: space-between; padding: 1rem; border-bottom: 1px solid var(--color-border); }
+.inboxHeading h2 { margin: 0; font-size: 1rem; }
+.inboxHeading > span { display: grid; min-width: 1.6rem; height: 1.6rem; place-items: center; border-radius: 50%; background: var(--color-accent-soft); color: var(--color-accent); font-size: .75rem; font-weight: 800; }
+.filters { display: grid; grid-template-columns: 1fr 1fr; gap: .6rem; padding: .8rem; border-bottom: 1px solid var(--color-border); }
+.filters label,.newForm label,.replyForm label,.stateForm label { display: grid; gap: .35rem; color: var(--color-text-muted); font-size: .76rem; font-weight: 750; }
+.filters select,.newForm input,.newForm select,.newForm textarea,.replyForm textarea,.stateForm select { width: 100%; min-height: 2.5rem; padding: .55rem .65rem; border: 1px solid var(--color-border); border-radius: .5rem; background: white; color: var(--color-text); font: inherit; font-size: .86rem; }
+.threadList { display: grid; align-content: start; overflow-y: auto; }
+.threadButton { display: grid; width: 100%; gap: .35rem; padding: .9rem 1rem; border: 0; border-bottom: 1px solid var(--color-border); background: transparent; color: var(--color-text); cursor: pointer; text-align: left; }
+.threadButton:hover,.threadActive { background: #f0f6ff; }
+.threadTop { display: flex; align-items: flex-start; justify-content: space-between; gap: .5rem; }
+.threadTop strong { overflow: hidden; font-size: .86rem; text-overflow: ellipsis; }
+.threadMeta,.threadButton time { color: var(--color-text-muted); font-size: .75rem; }
+.status { display: inline-flex; width: fit-content; flex: 0 0 auto; padding: .27rem .5rem; border-radius: 99px; background: #edf1f5; color: #52606d; font-size: .66rem; font-weight: 800; white-space: nowrap; }
+.NUEVO { background: #eaf1ff; color: #245494; }.EN_ATENCION { background: #fff2db; color: #8b5900; }.ESPERANDO_RESPUESTA { background: #eaf3ee; color: #236c48; }.RESUELTO { background: #edf1f5; color: #52606d; }
+.conversation { display: flex; min-width: 0; min-height: 38rem; flex-direction: column; }
+.conversationHeader { display: flex; align-items: flex-start; justify-content: space-between; gap: 1rem; padding: 1.2rem 1.4rem; border-bottom: 1px solid var(--color-border); }
+.conversationHeader h2,.newForm h2 { margin: .35rem 0; color: var(--color-text); font-size: 1.25rem; }
+.conversationHeader p { margin: 0; color: var(--color-text-muted); font-size: .8rem; }
+.messages { display: grid; flex: 1; align-content: start; gap: .85rem; overflow-y: auto; padding: 1.2rem; background: #f8fafc; }
+.message { max-width: min(90%, 42rem); padding: .8rem .9rem; border: 1px solid var(--color-border); border-radius: .7rem; background: white; box-shadow: 0 .2rem .5rem rgb(0 0 0 / 3%); }
+.supportMessage { justify-self: start; border-top-left-radius: .2rem; }
+.userMessage { justify-self: end; border-color: #c8ddfa; border-top-right-radius: .2rem; background: #eef5ff; }
+.messageMeta { display: flex; justify-content: space-between; gap: 1rem; color: var(--color-text-muted); font-size: .7rem; }
+.messageMeta strong { color: var(--color-text); }
+.message p { margin: .5rem 0 0; color: var(--color-text); font-size: .88rem; line-height: 1.5; white-space: pre-wrap; overflow-wrap: anywhere; }
+.replyForm,.stateForm { display: flex; align-items: end; gap: .7rem; padding: 1rem 1.2rem; border-top: 1px solid var(--color-border); }
+.replyForm label { flex: 1; }.replyForm textarea { min-height: 4.5rem; resize: vertical; }.replyForm .primaryButton { flex: 0 0 auto; }
+.stateForm { justify-content: flex-end; padding-block: .75rem; }.stateForm label { grid-template-columns: auto minmax(11rem, 1fr); align-items: center; }
+.newForm { display: grid; width: min(100%, 42rem); align-content: start; gap: .9rem; margin: auto; padding: clamp(1.2rem, 4vw, 2.2rem); }
+.newForm textarea { resize: vertical; }.newForm h2 { margin: 0 0 .4rem; }
+.placeholder { display: grid; flex: 1; align-content: center; justify-items: center; padding: 2rem; color: var(--color-text-muted); text-align: center; }
+.placeholder > span { display: grid; width: 3rem; height: 3rem; place-items: center; border-radius: 50%; background: var(--color-accent-soft); color: var(--color-accent); font-size: 1.4rem; }
+.placeholder h2 { margin: 1rem 0 .2rem; color: var(--color-text); font-size: 1.1rem; }.placeholder p { max-width: 25rem; line-height: 1.5; }
+.helper { padding: 1rem; color: var(--color-text-muted); font-size: .85rem; }.error { margin: 1rem 0 0; padding: .85rem 1rem; border-radius: .6rem; background: #fff0ef; color: #9e3029; }
+@media (max-width: 760px) { .workspace { grid-template-columns: 1fr; }.inbox { max-height: 22rem; border-right: 0; border-bottom: 1px solid var(--color-border); }.conversation { min-height: 32rem; }.headingRow { align-items: flex-start; flex-direction: column; }.replyForm { align-items: stretch; flex-direction: column; }.replyForm .primaryButton { align-self: flex-end; }.stateForm { align-items: stretch; flex-direction: column; }.stateForm label { grid-template-columns: 1fr; } }

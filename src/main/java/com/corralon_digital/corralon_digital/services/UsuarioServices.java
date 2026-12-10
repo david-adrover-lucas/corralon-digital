@@ -3,6 +3,7 @@ package com.corralon_digital.corralon_digital.services;
 import java.time.LocalDateTime;
 import java.util.List;
 
+import org.springframework.security.crypto.password.PasswordEncoder;
 import org.springframework.stereotype.Service;
 
 import com.corralon_digital.corralon_digital.models.Usuario;
@@ -11,13 +12,17 @@ import com.corralon_digital.corralon_digital.repository.UsuarioRepository;
 @Service
 public class UsuarioServices {
     private UsuarioRepository usuarioRepository;
-    public UsuarioServices(UsuarioRepository usuarioRepository) {
+    private final PasswordEncoder passwordEncoder;
+
+    public UsuarioServices(UsuarioRepository usuarioRepository, PasswordEncoder passwordEncoder) {
         this.usuarioRepository = usuarioRepository;
+        this.passwordEncoder = passwordEncoder;
     }
 // Métodos públicos
 // CRUD
     public void guardarUsuario(Usuario usuario) {
         Usuario usuarioLimpio = validarUsuario(usuario);
+        usuarioLimpio.setPasswordHash(passwordEncoder.encode(usuarioLimpio.getPasswordHash()));
         if (usuarioLimpio.getFechaRegistro() == null) {
             usuarioLimpio.setFechaRegistro(LocalDateTime.now());
         }
@@ -29,7 +34,7 @@ public class UsuarioServices {
         Usuario usuarioLimpio = validarUsuario(usuario);
         usuarioExistente.setNombreCompleto(usuarioLimpio.getNombreCompleto());
         usuarioExistente.setEmail(usuarioLimpio.getEmail());
-        usuarioExistente.setPasswordHash(usuarioLimpio.getPasswordHash());
+        usuarioExistente.setPasswordHash(passwordEncoder.encode(usuarioLimpio.getPasswordHash()));
         usuarioExistente.setDni(usuarioLimpio.getDni());
         usuarioExistente.setDireccion(usuarioLimpio.getDireccion());
         usuarioExistente.setTelefono(usuarioLimpio.getTelefono());

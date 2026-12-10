@@ -19,6 +19,27 @@ body {
   background: var(--color-background);
 }
 
+main h1 {
+  position: relative;
+  width: fit-content;
+  max-width: 100%;
+  padding-bottom: 0.62rem;
+  font-weight: 800;
+  line-height: 1.08;
+  text-wrap: balance;
+}
+
+main h1::after {
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  width: 3.2rem;
+  height: 0.2rem;
+  border-radius: 99px;
+  background: linear-gradient(90deg, var(--color-accent), color-mix(in srgb, var(--color-accent) 22%, white));
+  content: '';
+}
+
 body,
 button,
 input,

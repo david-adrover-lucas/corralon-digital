@@ -28,14 +28,31 @@ public class ItemOrden {
     @JoinColumn(name = "id_producto")
     private Producto producto;
 
+    @ManyToOne(fetch = FetchType.LAZY)
+    @JoinColumn(name = "id_oferta")
+    private OfertaProveedor oferta;
+
+    @ManyToOne(fetch = FetchType.LAZY)
+    @JoinColumn(name = "id_promocion_aplicada")
+    private PromocionOferta promocionAplicada;
+
     @Column(name = "cantidad", precision = 14, scale = 4)
     private BigDecimal cantidad;
 
     @Column(name = "precio_unitario", precision = 14, scale = 2)
     private BigDecimal precioUnitario;
 
+    @Column(name = "precio_base_unitario", precision = 14, scale = 2)
+    private BigDecimal precioBaseUnitario;
+
     @Column(name = "subtotal", precision = 14, scale = 2)
     private BigDecimal subtotal;
+
+    @Column(name = "descuento_total", precision = 14, scale = 2, nullable = false)
+    private BigDecimal descuentoTotal = BigDecimal.ZERO;
+
+    @Column(name = "promocion_aplicada", length = 255)
+    private String descripcionPromocionAplicada;
 
     public ItemOrden() {
     }
@@ -72,6 +89,14 @@ public class ItemOrden {
         this.producto = producto;
     }
 
+    public OfertaProveedor getOferta() { return oferta; }
+
+    public void setOferta(OfertaProveedor oferta) { this.oferta = oferta; }
+
+    public PromocionOferta getPromocionAplicada() { return promocionAplicada; }
+
+    public void setPromocionAplicada(PromocionOferta promocionAplicada) { this.promocionAplicada = promocionAplicada; }
+
     public BigDecimal getCantidad() {
         return cantidad;
     }
@@ -88,12 +113,26 @@ public class ItemOrden {
         this.precioUnitario = precioUnitario;
     }
 
+    public BigDecimal getPrecioBaseUnitario() { return precioBaseUnitario; }
+
+    public void setPrecioBaseUnitario(BigDecimal precioBaseUnitario) { this.precioBaseUnitario = precioBaseUnitario; }
+
     public BigDecimal getSubtotal() {
         return subtotal;
     }
 
     public void setSubtotal(BigDecimal subtotal) {
         this.subtotal = subtotal;
+    }
+
+    public BigDecimal getDescuentoTotal() { return descuentoTotal; }
+
+    public void setDescuentoTotal(BigDecimal descuentoTotal) { this.descuentoTotal = descuentoTotal; }
+
+    public String getDescripcionPromocionAplicada() { return descripcionPromocionAplicada; }
+
+    public void setDescripcionPromocionAplicada(String descripcionPromocionAplicada) {
+        this.descripcionPromocionAplicada = descripcionPromocionAplicada;
     }
 
 }

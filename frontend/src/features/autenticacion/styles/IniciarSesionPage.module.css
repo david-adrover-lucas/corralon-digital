@@ -1,0 +1,213 @@
+.page {
+  display: grid;
+  width: min(100% - 2rem, 80rem);
+  min-height: 100svh;
+  margin-inline: auto;
+  padding-block: clamp(1.25rem, 4vh, 2.5rem);
+  place-items: center;
+  --login-blue: #051885e7;
+  --login-blue-dark: #001172e7;
+  --login-blue-soft: #001172e7;
+}
+
+.card {
+  width: min(100%, 30rem);
+  padding: clamp(1.25rem, 4vw, 2.1rem);
+  border: 1px solid #dce8f7;
+  border-radius: 1.25rem;
+  background: #f7f7f7;
+  box-shadow: 0 1rem 3rem rgb(20 64 118 / 9%);
+}
+
+.backLink {
+  color: #4b5563;
+  font-size: 0.9rem;
+  text-decoration: none;
+}
+
+.backLink:hover {
+  color: var(--login-blue);
+}
+
+.heading {
+  margin-top: 1.25rem;
+}
+
+.title {
+  position: relative;
+  display: table;
+  max-width: 100%;
+  margin: 0.85rem 0 0;
+  padding-bottom: 0.5rem;
+  color: #111827;
+  font-size: clamp(2rem, 6vw, 2.7rem);
+  letter-spacing: -0.05em;
+  line-height: 1.05;
+  text-wrap: balance;
+}
+
+.title::after {
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  width: 3.2rem;
+  height: 0.2rem;
+  border-radius: 99px;
+  background: linear-gradient(90deg, var(--login-blue), #9bb6ee);
+  content: '';
+}
+
+.description {
+  margin-top: 0.65rem;
+  color: #4b5563;
+  line-height: 1.6;
+}
+
+.form {
+  display: grid;
+  margin-top: 1.35rem;
+  gap: 0.85rem;
+}
+
+.field {
+  display: grid;
+  gap: 0.4rem;
+  color: #111827;
+  font-size: 0.9rem;
+  font-weight: 700;
+}
+
+.field input {
+  width: 100%;
+  min-height: 2.8rem;
+  padding: 0.65rem 0.8rem;
+  border: 1px solid #cbd8e8;
+  border-radius: 0.6rem;
+  background: #fff;
+  color: #111827;
+  font-size: 1rem;
+  font-weight: 400;
+}
+
+.field input::placeholder {
+  color: #78869a;
+}
+
+.field input:focus {
+  border-color: var(--login-blue);
+  outline: 3px solid rgb(23 105 210 / 14%);
+  outline-offset: 1px;
+}
+
+.passwordField {
+  position: relative;
+  display: block;
+}
+
+.passwordField input {
+  padding-right: 5.5rem;
+}
+
+.passwordToggle {
+  position: absolute;
+  top: 50%;
+  right: 0.85rem;
+  padding: 0;
+  transform: translateY(-50%);
+  border: 0;
+  background: transparent;
+  color: var(--login-blue);
+  cursor: pointer;
+  font-size: 0.82rem;
+  font-weight: 700;
+}
+
+.formOptions {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  color: #4b5563;
+  font-size: 0.85rem;
+}
+
+.remember {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  cursor: pointer;
+}
+
+.remember input {
+  width: 1rem;
+  height: 1rem;
+  accent-color: var(--login-blue);
+}
+
+.helpText {
+  padding: 0;
+  border: 0;
+  background: transparent;
+  color: var(--login-blue);
+  cursor: pointer;
+  font: inherit;
+  text-align: right;
+}
+
+.helpText:hover,
+.passwordToggle:hover {
+  color: var(--login-blue-dark);
+  text-decoration: underline;
+  text-underline-offset: 0.2em;
+}
+
+.submitButton {
+  min-height: 3.1rem;
+  border: 0;
+  border-radius: 0.6rem;
+  background: var(--login-blue);
+  color: white;
+  cursor: pointer;
+  font-weight: 750;
+  transition: background-color 140ms ease, transform 140ms ease;
+}
+
+.submitButton:hover {
+  background: var(--login-blue-dark);
+  transform: translateY(-1px);
+}
+
+.notice {
+  min-height: 0;
+  margin: 0;
+  color: #4b5563;
+  font-size: 0.85rem;
+}
+
+.registerPrompt {
+  margin: 1rem 0 0;
+  padding-top: 0.9rem;
+  border-top: 1px solid #dce8f7;
+  color: #4b5563;
+  font-size: 0.9rem;
+  line-height: 1.6;
+}
+
+.registerLink {
+  color: var(--login-blue);
+  font-weight: 650;
+  text-decoration: none;
+}
+
+.registerLink:hover {
+  color: var(--login-blue-dark);
+  text-decoration: underline;
+  text-underline-offset: 0.2em;
+}
+
+@media (max-width: 420px) {
+  .formOptions {
+    align-items: flex-start;
+    flex-direction: column;
+  }
+}

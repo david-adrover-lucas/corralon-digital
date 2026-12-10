@@ -1,5 +1,5 @@
 import { Link } from 'react-router-dom'
-import styles from './PaginaBase.module.css'
+import styles from './styles/PaginaBase.module.css'
 
 function NoEncontradaPage() {
   return (

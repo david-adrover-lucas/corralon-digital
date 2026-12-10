@@ -1,5 +1,7 @@
 # Arquitectura del front-end
 
+> **Nota sobre el estado actual:** esta guía comenzó como una propuesta y conserva ejemplos de esa etapa. Se eliminaron las páginas antiguas `src/pages/legacy/CatalogoPage.jsx`, `src/pages/legacy/PedidosPage.jsx`, `src/pages/legacy/InicioPage.jsx` y `src/pages/legacy/CotizacionesPage.jsx` porque no tenían referencias activas. La pantalla vigente de pedidos está en `src/features/pedidos/pages/PedidosPage.jsx`.
+
 Esta guía explica cómo organizar el front-end de **Corralón Digital**, creado con React y Vite. La idea es que cada archivo tenga un lugar fácil de encontrar y una responsabilidad clara.
 
 El front-end vive en `frontend/` y el backend de Spring Boot vive en la raíz del proyecto, dentro de `src/`. React muestra las pantallas y se comunica con el backend para consultar o guardar información.

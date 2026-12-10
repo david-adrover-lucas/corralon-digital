@@ -10,6 +10,8 @@ import org.springframework.stereotype.Repository;
 
 @Repository 
 public interface ItemListaRepository extends JpaRepository<ItemLista, Long> {
+List<ItemLista> findAllByListaIdListaOrderByIdItemLista(Long idLista);
+java.util.Optional<ItemLista> findByIdItemListaAndListaIdLista(Long idItemLista, Long idLista);
 List<ItemLista> findByCantidad (BigDecimal cantidad);
 List<ItemLista> findByObservaciones (String observaciones);
 }

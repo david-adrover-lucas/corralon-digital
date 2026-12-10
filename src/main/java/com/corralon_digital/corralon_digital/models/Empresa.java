@@ -10,6 +10,7 @@ import jakarta.persistence.JoinColumn;
 import jakarta.persistence.ManyToOne;
 import jakarta.persistence.OneToOne;
 import jakarta.persistence.Table;
+import java.time.LocalDateTime;
 import jakarta.persistence.EnumType;
 import jakarta.persistence.Enumerated;
 
@@ -31,6 +32,12 @@ public class Empresa {
     @Column(name = "cuit")
     private String cuit;
 
+    @Column(name = "email_comercial")
+    private String emailComercial;
+
+    @Column(name = "telefono_comercial")
+    private String telefonoComercial;
+
     @Enumerated(EnumType.STRING)
     @Column(name = "condicion_iva")
     private CondicionIVA condicionIva;
@@ -51,6 +58,15 @@ public class Empresa {
     @Enumerated(EnumType.STRING)
     @Column(name = "estado_aprobacion")
     private EstadoAprobacion estadoAprobacion;
+
+    @Column(name = "fecha_solicitud", insertable = false, updatable = false)
+    private LocalDateTime fechaSolicitud;
+
+    @Column(name = "fecha_aprobacion")
+    private LocalDateTime fechaAprobacion;
+
+    @Column(name = "motivo_rechazo")
+    private String motivoRechazo;
 
     @ManyToOne(fetch = FetchType.LAZY)
     @JoinColumn(name = "id_admin_aprobador")
@@ -104,6 +120,22 @@ public class Empresa {
         this.cuit = cuit;
     }
 
+    public String getEmailComercial() {
+        return emailComercial;
+    }
+
+    public void setEmailComercial(String emailComercial) {
+        this.emailComercial = emailComercial;
+    }
+
+    public String getTelefonoComercial() {
+        return telefonoComercial;
+    }
+
+    public void setTelefonoComercial(String telefonoComercial) {
+        this.telefonoComercial = telefonoComercial;
+    }
+
     public CondicionIVA getCondicionIva() {
         return condicionIva;
     }
@@ -150,6 +182,30 @@ public class Empresa {
 
     public void setEstadoAprobacion(EstadoAprobacion estadoAprobacion) {
         this.estadoAprobacion = estadoAprobacion;
+    }
+
+    public LocalDateTime getFechaSolicitud() {
+        return fechaSolicitud;
+    }
+
+    public void setFechaSolicitud(LocalDateTime fechaSolicitud) {
+        this.fechaSolicitud = fechaSolicitud;
+    }
+
+    public LocalDateTime getFechaAprobacion() {
+        return fechaAprobacion;
+    }
+
+    public void setFechaAprobacion(LocalDateTime fechaAprobacion) {
+        this.fechaAprobacion = fechaAprobacion;
+    }
+
+    public String getMotivoRechazo() {
+        return motivoRechazo;
+    }
+
+    public void setMotivoRechazo(String motivoRechazo) {
+        this.motivoRechazo = motivoRechazo;
     }
 
     public Usuario getAdminAprobador() {
