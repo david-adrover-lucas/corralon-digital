@@ -1,0 +1,58 @@
+.brandLockup {
+  display: inline-flex;
+  min-width: 0;
+  align-items: center;
+  gap: 0.65rem;
+}
+
+.logo {
+  display: block;
+  width: 2.5rem;
+  height: 2.5rem;
+  flex: 0 0 auto;
+  border-radius: 50%;
+  background: white;
+  object-fit: contain;
+}
+
+.name {
+  color: var(--color-text, #202a24);
+  font-size: 0.96rem;
+  font-weight: 800;
+  letter-spacing: -0.035em;
+  line-height: 1.05;
+  white-space: nowrap;
+}
+
+.prominent .logo {
+  width: 3.5rem;
+  height: 3.5rem;
+}
+
+.prominent .name {
+  font-size: 1.12rem;
+}
+
+.compact {
+  gap: 0.45rem;
+}
+
+.compact .logo {
+  width: 2.15rem;
+  height: 2.15rem;
+}
+
+.compact .name {
+  font-size: 0.88rem;
+}
+
+@media (max-width: 420px) {
+  .prominent .logo {
+    width: 3rem;
+    height: 3rem;
+  }
+
+  .prominent .name {
+    font-size: 1rem;
+  }
+}

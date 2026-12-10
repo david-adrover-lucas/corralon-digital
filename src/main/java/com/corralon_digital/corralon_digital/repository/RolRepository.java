@@ -9,4 +9,5 @@ import org.springframework.stereotype.Repository;
 @Repository 
 public interface RolRepository extends JpaRepository<Rol, Long> {
     List<Rol> findByNombre(String nombre);
+    java.util.Optional<Rol> findFirstByNombreIgnoreCase(String nombre);
 }

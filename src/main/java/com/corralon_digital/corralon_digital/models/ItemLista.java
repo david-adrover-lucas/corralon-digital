@@ -28,6 +28,13 @@ public class ItemLista {
     @JoinColumn(name = "id_producto")
     private Producto producto;
 
+    @Column(name = "nombre_producto", length = 200)
+    private String nombreProducto;
+
+    @ManyToOne(fetch = FetchType.LAZY)
+    @JoinColumn(name = "id_unidad")
+    private UnidadMedida unidad;
+
     @Column(name = "cantidad", precision = 14, scale = 4)
     private BigDecimal cantidad;
 
@@ -67,6 +74,14 @@ public ItemLista(ListaMateriales lista, Producto producto, BigDecimal cantidad, 
     public void setProducto(Producto producto) {
         this.producto = producto;
     }
+
+    public String getNombreProducto() { return nombreProducto; }
+
+    public void setNombreProducto(String nombreProducto) { this.nombreProducto = nombreProducto; }
+
+    public UnidadMedida getUnidad() { return unidad; }
+
+    public void setUnidad(UnidadMedida unidad) { this.unidad = unidad; }
 
     public BigDecimal getCantidad() {
         return cantidad;

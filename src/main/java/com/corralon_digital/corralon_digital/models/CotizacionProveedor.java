@@ -51,6 +51,9 @@ public class CotizacionProveedor {
     @Column(name = "estado")
     private String estado;
 
+    @Column(name = "fecha_respuesta")
+    private LocalDateTime fechaRespuesta;
+
     public CotizacionProveedor() {
     }
 
@@ -145,5 +148,9 @@ public CotizacionProveedor(SolicitudCotizacion solicitud, Empresa empresaProveed
     public void setEstado(String estado) {
         this.estado = estado;
     }
+
+    public LocalDateTime getFechaRespuesta() { return fechaRespuesta; }
+
+    public void setFechaRespuesta(LocalDateTime fechaRespuesta) { this.fechaRespuesta = fechaRespuesta; }
 
 }

@@ -1,0 +1,48 @@
+.page { width: min(100% - 2rem, 76rem); margin-inline: auto; padding-block: clamp(2rem, 5vw, 4rem); }
+.heading h1 { margin: .45rem 0 0; color: var(--color-text); font-size: clamp(1.9rem, 4vw, 2.6rem); letter-spacing: -.04em; }
+.heading p { max-width: 52rem; color: var(--color-text-muted); line-height: 1.55; }
+.eyebrow, .requestId { color: var(--color-accent); font-size: .74rem; font-weight: 800; letter-spacing: .12em; }
+.toolbar { display: flex; justify-content: flex-end; align-items: center; gap: 1rem; margin-block: 1.5rem; }
+.secondary, .acceptButton, .reject { min-height: 2.6rem; padding: .55rem .85rem; border: 0; border-radius: .5rem; font: inherit; font-size: .82rem; font-weight: 750; cursor: pointer; }
+.secondary { border: 1px solid var(--color-border); background: white; color: var(--color-text); }
+.acceptButton { background: var(--color-accent); color: white; }
+.reject { border: 1px solid #e5b9b5; background: white; color: #9e3029; }
+.secondary:disabled, .acceptButton:disabled, .reject:disabled { opacity: .6; cursor: wait; }
+.link, .empty a { color: var(--color-accent); font-size: .85rem; font-weight: 750; }
+.groups, .proposals { display: grid; gap: 1.2rem; }
+.group { padding: clamp(1rem, 3vw, 1.5rem); border: 1px solid var(--color-border); border-radius: .9rem; background: var(--color-surface); box-shadow: 0 .6rem 1.7rem rgb(18 38 25 / 4%); }
+.groupHeading, .cardHeading, .cardFooter, .validity, .actions { display: flex; align-items: center; justify-content: space-between; gap: 1rem; }
+.groupHeading { margin-bottom: 1rem; }
+.groupHeading h2 { margin: .25rem 0 0; color: var(--color-text); font-size: 1.15rem; }
+.groupHeading > span, .cardHeading p, .validity { color: var(--color-text-muted); font-size: .78rem; }
+.card { min-width: 0; padding: 1rem; border: 1px solid var(--color-border); border-radius: .7rem; background: white; }
+.accepted { border-color: var(--color-accent); }
+.cardHeading { align-items: flex-start; }
+.cardHeading h3 { margin: 0; color: var(--color-text); font-size: 1rem; }
+.cardHeading p { margin: .25rem 0; }
+.status { flex: 0 0 auto; padding: .3rem .55rem; border-radius: 99px; background: #eff2f5; color: #3b4856; font-size: .7rem; font-weight: 800; }
+.statusRESPONDIDA { background: #eaf3ff; color: #1457a6; }
+.statusACEPTADA { background: #e8f7ee; color: #17633a; }
+.statusRECHAZADA, .statusVENCIDA { background: #fff0ef; color: #9e3029; }
+.validity { justify-content: flex-start; flex-wrap: wrap; margin-block: .6rem; }
+.tableWrap { overflow-x: auto; }
+.tableWrap table { width: 100%; border-collapse: collapse; text-align: left; font-size: .8rem; }
+.tableWrap th, .tableWrap td { padding: .65rem .5rem; border-bottom: 1px solid var(--color-border); color: var(--color-text); vertical-align: top; }
+.tableWrap th { color: var(--color-text-muted); font-size: .7rem; }
+.tableWrap small { display: block; margin-top: .2rem; color: var(--color-text-muted); }
+.cardFooter { margin-top: .8rem; }
+.cardFooter > strong { color: var(--color-text); font-size: 1rem; }
+.actions { justify-content: flex-end; }
+.empty { padding: 1.4rem; border: 1px solid var(--color-border); border-radius: .8rem; background: var(--color-surface); color: var(--color-text-muted); line-height: 1.5; }
+.empty h2 { margin: 0; color: var(--color-text); font-size: 1.05rem; }
+.empty p { margin-bottom: .8rem; }
+.error, .success, .note { margin: 1rem 0; padding: .8rem 1rem; border-radius: .55rem; line-height: 1.5; }
+.error { background: #fff0ef; color: #9e3029; }
+.success { background: var(--color-accent-soft); color: var(--color-accent); }
+.note { color: var(--color-text-muted); font-size: .82rem; }
+@media (max-width: 650px) {
+  .toolbar, .groupHeading, .cardFooter { align-items: stretch; flex-direction: column; }
+  .toolbar { align-items: flex-start; }
+  .actions { justify-content: flex-start; flex-wrap: wrap; }
+  .tableWrap table { min-width: 38rem; }
+}

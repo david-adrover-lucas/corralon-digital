@@ -1,0 +1,13 @@
+.page { display: grid; min-height: 65vh; padding: clamp(1rem, 4vw, 3rem); place-items: center; }
+.card { width: min(100%, 42rem); padding: clamp(1.4rem, 5vw, 3rem); border: 1px solid #dbe7df; border-radius: 1rem; background: white; box-shadow: 0 1rem 3rem rgb(18 38 25 / 8%); text-align: center; }
+.eyebrow { color: #19764e; font-size: .75rem; font-weight: 800; letter-spacing: .14em; }
+.statusIcon { display: grid; width: 3.5rem; height: 3.5rem; margin: 1.25rem auto; place-items: center; border-radius: 50%; background: #fff4dc; color: #9b6713; font-size: 1.7rem; font-weight: 800; }
+.card h1 { margin: 0; color: #202a25; font-size: clamp(1.65rem, 4vw, 2.25rem); letter-spacing: -.035em; }
+.card p { color: #61716a; line-height: 1.6; }
+.statusLine { padding: .75rem; border-radius: .6rem; background: #f4f8f5; }
+.reason { display: grid; gap: .35rem; margin: 1rem 0; padding: 1rem; border-radius: .65rem; background: #fff2f0; color: #8f2e28; text-align: left; }
+.reason span { line-height: 1.5; }
+.card button { min-height: 2.8rem; margin-top: .6rem; padding: .65rem 1rem; border: 0; border-radius: .55rem; background: #19764e; color: white; cursor: pointer; font: inherit; font-weight: 750; }
+.card button:disabled { cursor: wait; opacity: .6; }
+.rejected .statusIcon { background: #ffeded; color: #a12622; }
+.error { padding: .75rem; border-radius: .55rem; background: #fff0ef; color: #a12622 !important; }

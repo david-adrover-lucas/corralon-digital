@@ -1,0 +1,7 @@
+.page {
+  display: grid;
+  width: min(100% - 2rem, 80rem);
+  margin-inline: auto;
+  padding-block: clamp(1rem, 3vh, 2rem);
+  place-items: center;
+}

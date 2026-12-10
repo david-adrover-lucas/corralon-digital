@@ -1,6 +1,7 @@
 package com.corralon_digital.corralon_digital.models;
 
 import java.math.BigDecimal;
+import java.time.LocalDateTime;
 
 import jakarta.persistence.Column;
 import jakarta.persistence.Entity;
@@ -11,6 +12,7 @@ import jakarta.persistence.Id;
 import jakarta.persistence.JoinColumn;
 import jakarta.persistence.ManyToOne;
 import jakarta.persistence.Table;
+import jakarta.persistence.PrePersist;
 
 @Entity
 @Table(name = "orden_proveedor")
@@ -38,6 +40,9 @@ public class OrdenProveedor {
     @Column(name = "total", precision = 14, scale = 2)
     private BigDecimal total;
 
+    @Column(name = "fecha_creacion", updatable = false)
+    private LocalDateTime fechaCreacion;
+
     public OrdenProveedor() {
     }
 
@@ -47,6 +52,11 @@ public class OrdenProveedor {
         this.cotizacion = cotizacion;
         this.estado = estado;
         this.total = total;
+    }
+
+    @PrePersist
+    private void asignarFechaCreacion() {
+        if (fechaCreacion == null) fechaCreacion = LocalDateTime.now();
     }
 
     public Long getIdOrden() {
@@ -96,5 +106,9 @@ public class OrdenProveedor {
     public void setTotal(BigDecimal total) {
         this.total = total;
     }
+
+    public LocalDateTime getFechaCreacion() { return fechaCreacion; }
+
+    public void setFechaCreacion(LocalDateTime fechaCreacion) { this.fechaCreacion = fechaCreacion; }
 
 }

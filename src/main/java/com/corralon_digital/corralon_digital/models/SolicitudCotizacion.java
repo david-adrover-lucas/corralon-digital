@@ -31,6 +31,9 @@ public class SolicitudCotizacion {
     @Column(name = "fecha_solicitud")
     private LocalDateTime fechaSolicitud;
 
+    @Column(name = "estado", nullable = false)
+    private String estado = "PUBLICADA";
+
     public SolicitudCotizacion() {
     }
 
@@ -71,5 +74,9 @@ public class SolicitudCotizacion {
     public void setFechaSolicitud(LocalDateTime fechaSolicitud) {
         this.fechaSolicitud = fechaSolicitud;
     }
+
+    public String getEstado() { return estado; }
+
+    public void setEstado(String estado) { this.estado = estado; }
 
 }

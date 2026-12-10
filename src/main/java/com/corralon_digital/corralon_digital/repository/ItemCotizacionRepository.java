@@ -10,6 +10,7 @@ import org.springframework.stereotype.Repository;
 
 @Repository 
 public interface ItemCotizacionRepository extends JpaRepository<ItemCotizacion, Long> {
+List<ItemCotizacion> findAllByCotizacionIdCotizacion(Long idCotizacion);
 List<ItemCotizacion> findByCantidadCotizada (BigDecimal cantidadCotizada);
 List<ItemCotizacion> findByPrecioUnitario (BigDecimal precioUnitario);
 List<ItemCotizacion> findBySubtotalItem (BigDecimal subtotalItem);
